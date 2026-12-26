@@ -88,7 +88,7 @@ const condiciones = [
   [/abono|anticipo|deposito|deposit\b/, "el abono"],
   [/horario|abren|opening hours/, "el horario"],
 ];
-const duda = /confirm|consult|no (tengo|cuento|dispongo|aparece|figura|se (indica|menciona|especifica|detalla)|esta (publicad|indicad|disponible|especificad|detallad))|(don't|do not|not) (have|listed|specified|mentioned|available)|check with/;
+const duda = /confirm|consult|preguntar|\b(no|sin|not|n.t)\b[^,;]* (informacion|datos?|detalles?|information|details)\b|(informacion|dato) no|desconoz|no (es|fue|ha sido) (publicad|especificad)|no (information|details)|no (tengo|cuento|dispongo|aparece|figura|se (indica|menciona|especifica|detalla)|esta (publicad|indicad|disponible|especificad|detallad))|(don't|do not|not) (have|listed|specified|mentioned|available)|check with/;
 export function condicionSinDato(respuesta, conocido) {
   const sabido = llano(conocido);
   for (const frase of llano(respuesta).split(/[.!?;](?=\s|$)|\n/)) {

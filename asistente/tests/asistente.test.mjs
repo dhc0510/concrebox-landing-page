@@ -63,7 +63,7 @@ test("límite de Groq y conversación", async () => {
 
 test("no afirma ni niega condiciones que la empresa no escribió", () => {
   const mal = ["El precio no incluye transporte, instalación ni impuestos. Puedes confirmar por WhatsApp.", "Sí, ofrecemos financiamiento.", "Tiene garantía de 5 años.", "The price includes delivery."];
-  const bien = ["No tengo ese dato; el equipo te confirma por WhatsApp si el precio incluye transporte.", "El precio del Arenal no incluye la piscina.", "La Casa Bali cuesta B/. 71,000.00."];
+  const bien = ["No tenemos información sobre garantía ni financiamiento en cuotas.", "No hay información sobre garantía.", "La información no incluye datos sobre financiamiento.", "No tengo ese dato; el equipo te confirma por WhatsApp si el precio incluye transporte.", "El precio del Arenal no incluye la piscina.", "La Casa Bali cuesta B/. 71,000.00."];
   for (const x of mal) assert.notEqual(condicionSinDato(x, ""), "", x);
   for (const x of bien) assert.equal(condicionSinDato(x, ""), "", x);
   assert.equal(condicionSinDato("Sí, ofrecemos financiamiento.", "Ofrecemos financiamiento con bancos."), "");
