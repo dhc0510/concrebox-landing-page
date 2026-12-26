@@ -2,11 +2,12 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   catalogCollection,
   type CatalogModel,
 } from "@/data/catalog";
+import { openModelEvent } from "@/data/asistente";
 import { ModelCard } from "./ModelCard";
 import {
   ModelFilters,
@@ -161,6 +162,17 @@ export function CatalogSection() {
     setSelectedImage(imageIndex);
     setSelectedModel(model);
   };
+
+  // El asistente abre la galería del modelo que recomienda.
+  useEffect(() => {
+    const onOpenModel = (event: Event) => {
+      const id = (event as CustomEvent<number>).detail;
+      const model = catalogCollection.models.find((item) => item.id === id);
+      if (model) openGallery(model, 0);
+    };
+    window.addEventListener(openModelEvent, onOpenModel);
+    return () => window.removeEventListener(openModelEvent, onOpenModel);
+  }, []);
 
   const generalWhatsapp =
     "https://wa.me/50768272867?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20CONCREBOX%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20un%20modelo%20personalizado.";

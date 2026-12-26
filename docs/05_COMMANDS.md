@@ -150,3 +150,12 @@ La ejecución 34551706055 pasó todos los controles y falló al reemplazar `404/
 ## Catálogo combinado
 
 `node scripts/catalog-check.mjs` verifica las 23 fichas, los datos corregidos de Singapur/Tokio, los assets y el orden ascendente inicial y al limpiar filtros.
+
+
+## Asistente con IA — 2026-12-26
+
+Desde `asistente/`, con `npm ci` hecho ahí y en la raíz:
+
+- `npm run probar`: compila y abre la página con el chat en `http://localhost:3190`. No publica.
+- `npm test`: pruebas sin gastar cupo. `npm run evaluar`: preguntas reales, gasta cupo.
+- `npm run publicar`: publica el servicio en Cloudflare y conecta la página en esta carpeta. Repetir al cambiar el catálogo, la marca o la información extra. Después se despliega la página.

@@ -71,3 +71,8 @@ La ejecución 34551706055 pasó todos los controles y falló al reemplazar `404/
 ## 2026-09-11 — Catálogo combinado por precio
 
 Sumar las 9 casas del PDF 2025 a las 14 del PDF 2026, sin filtro de año. Precio ascendente como selección inicial y al limpiar filtros. Los datos confirmados por el usuario para Singapur y Tokio prevalecen sobre los planos, conservados sin alteración. Se mantienen las áreas con las etiquetas de cada fuente.
+
+
+## Asistente con IA — 2026-12-26
+
+Servicio aparte en Cloudflare porque la página no tiene servidor y la clave no puede llegar al navegador. Respuestas revisadas por código además de las instrucciones, porque la IA puede equivocarse. Un tercer modelo de IA se probó y se descartó por incluir una casa fuera del presupuesto.

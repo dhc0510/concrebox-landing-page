@@ -105,3 +105,8 @@ El workflow `.github/workflows/deploy-hostinger.yml` ejecuta `npm run seo:check`
 ## Ampliación 2025 — 2026-09-11
 
 Se suman 9 fachadas y 9 planos con 54 variantes WebP. Se mantiene la carga diferida de una sola imagen por tarjeta y los completos bajo demanda. SEO valida 171 referencias de imágenes (35.46 MB de assets referenciados, no de descarga inicial) y 63 enlaces en el export.
+
+
+## Asistente con IA — 2026-12-26
+
+Imagen para compartir nueva de 1200 × 630 con la casa, el personaje y textos corregidos. Usa otro nombre de archivo para que WhatsApp y Facebook no muestren la anterior guardada. Se añaden tipo y texto alternativo a Open Graph y Twitter.

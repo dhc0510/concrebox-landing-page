@@ -24,6 +24,7 @@ const ignoredDirs = new Set([
   "build",
   "coverage",
   ".venv",
+  ".wrangler",
 ]);
 
 const sourceExtensions = new Set([
@@ -152,7 +153,7 @@ function checkDangerousSinks(files) {
 
 function checkPlainHttp(files) {
   const failures = [];
-  const allowed = [/http:\/\/localhost:3000/, /http:\/\/www\.sitemaps\.org/, /http:\/\/www\.w3\.org/];
+  const allowed = [/http:\/\/localhost:3000/, /http:\/\/localhost:3190/, /http:\/\/127\.0\.0\.1:8791/, /http:\/\/www\.sitemaps\.org/, /http:\/\/www\.w3\.org/];
   for (const file of files) {
     const content = fs.readFileSync(file, "utf8");
     const matches = content.match(/http:\/\/[^\s)"'<>]+/g) ?? [];
@@ -181,6 +182,7 @@ function checkSecrets(files) {
     /-----BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----/,
     /AKIA[0-9A-Z]{16}/,
     /ghp_[A-Za-z0-9_]{30,}/,
+    /gsk_[A-Za-z0-9]{40,}/,
     /xox[baprs]-[A-Za-z0-9-]{10,}/,
   ];
   for (const file of files) {

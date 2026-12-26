@@ -8,11 +8,13 @@ import "@fontsource/playfair-display/600.css";
 import "./globals.css";
 import "./catalog.css";
 import "./theme.css";
+import "./chat.css";
 
 const siteUrl = "https://concreboxpty.com";
 const canonicalUrl = `${siteUrl}/`;
 const siteName = "CONCREBOX PTY";
-const ogImage = "/images/og-concrebox.jpg";
+const ogImage = "/images/concrebox-compartir.jpg";
+const ogAlt = "Casa modular CONCREBOX de noche y el asistente de la página, una casita que saluda";
 const title = "CONCREBOX PTY | Casas modulares personalizadas en Panamá";
 const description =
   "Diseñamos y fabricamos casas modulares personalizadas, transportables y eficientes en Panamá. Soluciones modernas para vivienda, Airbnb, fincas e inversión inmobiliaria.";
@@ -42,7 +44,8 @@ export const metadata: Metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        alt: "CONCREBOX PTY - Casas modulares personalizadas en Panamá",
+        type: "image/jpeg",
+        alt: ogAlt,
       },
     ],
   },
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: [ogImage],
+    images: [{ url: ogImage, alt: ogAlt }],
   },
   alternates: {
     canonical: canonicalUrl,

@@ -73,3 +73,11 @@ Presentar a CONCREBOX PTY como una empresa premium de construcción modular en P
 - Selector día/noche accesible en escritorio y móvil.
 - Recordar la elección; respetar el sistema cuando no existe preferencia.
 - Mantener legibilidad, diseño responsive, calidad de fotografías y filtros del catálogo en ambos modos.
+
+
+## Asistente con IA — 2026-12-26
+
+- Responder sobre los 23 modelos, la marca, la página, el contacto y lo que se escriba en `asistente/INFORMACION-EXTRA.txt`.
+- No inventar: si un dato no está, decirlo y ofrecer WhatsApp.
+- Mostrar los modelos con foto, precio y medidas, y abrir su galería.
+- Funcionar en todos los tamaños, con teclado y en los modos día y noche.

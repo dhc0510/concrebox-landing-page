@@ -78,3 +78,8 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 ### Upala: originales de alta resolución — 2026-10-01
 
 Reemplazadas sus cuatro imágenes por originales del usuario con variantes WebP optimizadas y plano completo sin pérdida. Detalles en `CATALOG_VERIFICATION.md`. Datos, otros modelos y diseño sin cambios.
+
+
+## Asistente con IA — 2026-12-26
+
+Chat del catálogo y de la marca, terminado en local y pendiente de publicar. Mientras `data/asistente.ts` no tenga la dirección del servicio, la página publicada no muestra el botón. La imagen para compartir es ahora `public/images/concrebox-compartir.jpg`, con el personaje.

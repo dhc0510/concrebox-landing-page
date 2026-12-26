@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asistente-concrebox",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  // Sin registros persistentes: las peticiones llevan preguntas de visitantes.
+  "observability": { "enabled": false },
+  "vars": {
+    "ORIGENES": "https://concreboxpty.com,https://www.concreboxpty.com",
+    // Preguntas por día: por visitante y en total. La cuenta gratuita de Groq permite 100 al día, compartidas entre todas sus claves.
+    "POR_VISITANTE": "20",
+    "POR_DIA": "90"
+  },
+  "durable_objects": { "bindings": [{ "name": "CONTADOR", "class_name": "Contador" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Contador"] }],
+  "ratelimits": [{ "name": "POR_MINUTO", "namespace_id": "2301", "simple": { "limit": 10, "period": 60 } }]
+}

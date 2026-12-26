@@ -59,6 +59,7 @@ Contenido administrado automáticamente. No editar dentro de los marcadores.
 - `.gitignore` — archivo
 - `AGENTS.md` — archivo
 - `app` — directorio
+- `asistente` — directorio
 - `components` — directorio
 - `data` — directorio
 - `docs` — directorio

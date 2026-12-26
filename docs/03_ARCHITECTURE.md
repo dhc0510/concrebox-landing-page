@@ -95,3 +95,8 @@ Se recuperan los estilos originales del navbar en globals.css: transparente al i
 ## Parche necesario para publicar — 2026-10-01
 
 Se actualizan Next.js y eslint-config-next de 16.3.4 a 16.3.6 para corregir GHSA-vcvr-r3jv-pc5j, detectado por el control de producción del despliegue. Se mantiene el umbral de auditoría y el flujo de Hostinger. Auditoría de producción: 0 vulnerabilidades. Compilación estática y lint comprobados; no se cambian componentes ni estilos. La auditoría completa conserva un aviso en brace-expansion, dependencia de desarrollo fuera de este cambio.
+
+
+## Asistente con IA — 2026-12-26
+
+La página sigue siendo estática. El chat llama a un servicio pequeño en Cloudflare Workers (`asistente/`), que guarda la clave de Groq, limita el uso y arma las instrucciones con `data/catalog.ts`, `MARCA.txt` e `INFORMACION-EXTRA.txt`. Antes de responder revisa cifras, precios, nombres y condiciones comerciales; si algo no sale de la información, pide una corrección y, si insiste, responde con WhatsApp. Si un modelo de IA agota su cupo, contesta el siguiente.

@@ -189,7 +189,7 @@ La landing incluye:
 - Twitter Card.
 - URL canónica.
 - Schema mediante JSON-LD con `WebSite`, `HomeAndConstructionBusiness` y `FAQPage`.
-- Imagen social dedicada `public/images/og-concrebox.jpg`.
+- Imagen social dedicada `public/images/concrebox-compartir.jpg`.
 - `robots.txt` y `sitemap.xml`.
 - Comandos `seo:*` para evitar regresiones en el export estático.
 
