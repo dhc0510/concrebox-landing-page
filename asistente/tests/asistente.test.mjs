@@ -22,7 +22,7 @@ test("el resumen agrupa bien", () => {
 });
 test("los datos de contacto y las preguntas frecuentes coinciden con la página", () => {
   const pagina = leer("../../components/LandingPage.tsx");
-  for (const dato of ["+507 6827-2867", "concreboxpty@hotmail.com", "@concrebox_pty", "Tocume Storage Complex"]) { assert.ok(pagina.includes(dato)); assert.ok(marca.includes(dato)); }
+  for (const dato of ["+507 6827-2867", "concreboxpty@hotmail.com", "@concrebox_pty", "Parque Industrial Tocumen Storage"]) { assert.ok(pagina.includes(dato)); assert.ok(marca.includes(dato)); }
   for (const frase of ["depende del modelo, el acceso y las condiciones del terreno", "privacidad, experiencia del huésped, eficiencia operativa y atractivo fotográfico"]) { assert.ok(pagina.includes(frase)); assert.ok(marca.includes(frase)); }
 });
 test("las notas con # no llegan al chatbot y lo demás sí", () => {

@@ -214,7 +214,7 @@ const faqs = [
   ],
   [
     "¿Dónde están ubicados?",
-    "Estamos ubicados en Tocume Storage Complex, Ciudad de Panamá, Panamá. Puedes visitarnos o coordinar una asesoría virtual.",
+    "Estamos ubicados en el Parque Industrial Tocumen Storage, Ciudad de Panamá, Panamá. Puedes visitarnos o coordinar una asesoría virtual.",
   ],
   [
     "¿Trabajan fuera de Panamá?",
@@ -908,7 +908,7 @@ export function LandingPage() {
                 </span>
                 <div>
                   <strong>CONCREBOX PTY</strong>
-                  <small>Tocume Storage Complex</small>
+                  <small>Parque Industrial Tocumen Storage</small>
                 </div>
               </div>
               <div className="map-card__meta">
@@ -988,7 +988,7 @@ export function LandingPage() {
             <div>
               <span>Ubicación</span>
               <p>
-                Tocume Storage Complex
+                Parque Industrial Tocumen Storage
                 <br />
                 Panama City, Panamá
               </p>

@@ -115,3 +115,8 @@ Se actualizan Next.js y eslint-config-next de 16.3.4 a 16.3.6 para corregir GHSA
 - El servicio acepta solo los orígenes de la página, 10 preguntas por minuto y un tope diario por visitante y total. No guarda preguntas; la dirección del visitante se usa resumida para contar.
 - El navegador envía solo texto; no elige modelo ni instrucciones. La respuesta se pinta como texto, sin HTML.
 - `npm run publicar` agrega la dirección del servicio a `connect-src` en `public/.htaccess`.
+
+
+## Parche necesario para publicar — 2026-12-26
+
+Se actualizan Next.js y eslint-config-next a 16.5.3, sharp a 0.35.6, source-map-js y semver por avisos nuevos detectados por el control de producción. Auditoría de producción: 0 vulnerabilidades. Se mantiene el umbral.

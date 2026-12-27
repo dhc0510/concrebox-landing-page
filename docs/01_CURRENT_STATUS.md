@@ -82,4 +82,4 @@ Reemplazadas sus cuatro imágenes por originales del usuario con variantes WebP 
 
 ## Asistente con IA — 2026-12-26
 
-Chat del catálogo y de la marca, terminado en local y pendiente de publicar. Mientras `data/asistente.ts` no tenga la dirección del servicio, la página publicada no muestra el botón. La imagen para compartir es ahora `public/images/concrebox-compartir.jpg`, con el personaje.
+Chat del catálogo y de la marca, publicado con autorización del usuario. `data/asistente.ts` guarda la dirección del servicio; vacía, el botón no aparece. Ubicación corregida a Parque Industrial Tocumen Storage. La imagen para compartir es ahora `public/images/concrebox-compartir.jpg`, con el personaje.

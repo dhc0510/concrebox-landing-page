@@ -205,7 +205,7 @@ const seoSchema = {
           name: "¿Dónde están ubicados?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Estamos ubicados en Tocume Storage Complex, Ciudad de Panamá, Panamá. Puedes visitarnos o coordinar una asesoría virtual.",
+            text: "Estamos ubicados en el Parque Industrial Tocumen Storage, Ciudad de Panamá, Panamá. Puedes visitarnos o coordinar una asesoría virtual.",
           },
         },
         {
