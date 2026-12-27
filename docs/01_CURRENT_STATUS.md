@@ -91,8 +91,8 @@ Propuesta en la rama `feat/experiencia-interactiva`, sin publicar y pendiente de
 
 - «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala que se mueve y gira.
 - Catálogo corto: 4 modelos en teléfono y 6 desde tableta, con botón para ver el resto. La foto de la tarjeta crece hasta la ficha.
-- Inicio en escena: al deslizar se encienden las luces, se entra por el ventanal y adentro espera la vitrina con todas las casas. Conserva el texto y los cuatro datos del inicio anterior.
-- Orden: inicio, vitrina, catálogo con filtros, terreno y después las demás secciones, sin quitar contenido.
+- Dos inicios para elegir, sin animación al deslizar: `/opcion-1/` (la casa pasa del día a la noche y se cambia la hora arrastrando) y `/opcion-2/` (la foto de cada casa del catálogo se arma por módulos y se transforma en la siguiente al tocarla). La raíz muestra la primera mientras se decide.
+- Orden de secciones de la página original, con la vitrina antes del catálogo y el terreno después.
 - Teléfono y tableta: barra fija con Modelos, Mi terreno, Pregúntame y WhatsApp; menú con letra más grande y filtros avanzados plegados. En escritorio los botones flotantes se reducen al margen cuando taparían texto.
 
 La casa ilustrativa en 3D se quitó por decisión del usuario; «Sistema constructivo» conserva su foto y su texto originales.

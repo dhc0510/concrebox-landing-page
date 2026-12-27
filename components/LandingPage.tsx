@@ -23,11 +23,12 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
-import { HeroScene } from "./HeroScene";
+import { whatsapp } from "@/data/contacto";
+import { ModelShowcase } from "./ModelShowcase";
 import { QuickBar } from "./QuickBar";
 import { CatalogSection } from "./CatalogSection";
 import { LotPlanner } from "./LotPlanner";
@@ -35,8 +36,6 @@ import { ThemeToggle } from "./ThemeToggle";
 import { ChatAssistant } from "./ChatAssistant";
 import { FloatingGuard } from "./FloatingGuard";
 
-const whatsapp =
-  "https://wa.me/50768272867?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20CONCREBOX%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20casas%20modulares.";
 
 function InstagramIcon({ size = 24 }: { size?: number }) {
   return (
@@ -269,7 +268,8 @@ function SectionHeading({
   );
 }
 
-export function LandingPage() {
+/** `hero` es el inicio: se elige en cada página de `app/`. */
+export function LandingPage({ hero }: { hero: ReactNode }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null);
@@ -372,11 +372,7 @@ export function LandingPage() {
         )}
       </AnimatePresence>
 
-      <HeroScene whatsapp={whatsapp} />
-
-      <CatalogSection />
-
-      <LotPlanner />
+      {hero}
 
       <section id="beneficios" className="benefits section section--light">
         <div className="container">
@@ -514,6 +510,12 @@ export function LandingPage() {
           </div>
         </div>
       </section>
+
+      <ModelShowcase />
+
+      <CatalogSection />
+
+      <LotPlanner />
 
       <section id="proceso" className="process section">
         <div className="container">

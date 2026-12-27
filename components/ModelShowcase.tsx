@@ -59,7 +59,7 @@ export function ModelShowcase() {
   return (
     <div className="showcase" id="vitrina">
       <div className="showcase__head">
-        <h2>Bienvenido. Elige la tuya.</h2>
+        <h2>Elige la tuya</h2>
         <p>Toca la que te guste para ver su ficha.</p>
       </div>
 

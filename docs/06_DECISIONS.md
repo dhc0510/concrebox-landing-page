@@ -86,3 +86,8 @@ El catálogo cambia, así que lo interactivo usa datos de cada ficha: agregar un
 ## Inicio en escena y accesos principales — 2026-12-27
 
 El usuario pidió un inicio sorprendente que avance al deslizar y no moleste. Se usan las fotos reales de la marca en vez de un modelo 3D, y el efecto no depende de ninguna casa del catálogo. Los modelos con filtros, el terreno y el chat son lo más usado: van primero y siempre a un toque. Los accesos saltan directo, sin desplazamiento suave, para no obligar a pasar por la escena. Los botones flotantes ya no se asoman en el borde porque se percibía como un error.
+
+
+## Sin escena al deslizar y orden original — 2026-12-27
+
+Reemplaza la entrada anterior sobre el inicio en escena y el orden. El usuario vio la entrada a la casa al deslizar y no le gustó: quiere una interacción creativa, o un desplazamiento sencillo. También pidió volver al orden original, porque la barra de abajo y los botones del inicio ya dan acceso rápido a los modelos y al terreno. Se preparan dos inicios para comparar; al elegir se borra el otro y las páginas temporales.
