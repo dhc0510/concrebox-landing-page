@@ -163,4 +163,4 @@ Desde `asistente/`, con `npm ci` hecho ahí y en la raíz:
 
 ## Ver la versión compilada — 2026-12-27
 
-`npm run build` y luego `node scripts/preview.mjs 4320`. Abre solo en esta computadora, en el puerto 4320.
+`npm run build` y luego `node scripts/preview.mjs 4320`. Abre solo en esta computadora, en el puerto 4320. Para verla en un celular del mismo wifi se agrega la IP de la computadora: `node scripts/preview.mjs 4320 <IP>`.

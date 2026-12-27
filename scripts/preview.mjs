@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sirve la versión compilada (`out/`) solo en esta computadora: node scripts/preview.mjs [puerto]
+// Sirve la versión compilada (`out/`) en esta computadora: node scripts/preview.mjs [puerto] [IP de esta computadora, para verla en el celular]
 import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
@@ -7,6 +7,7 @@ import { createGzip } from "node:zlib";
 
 const root = path.resolve(import.meta.dirname, "../out");
 const port = Number(process.argv[2]) || 4320;
+const host = process.argv[3] || "127.0.0.1";
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml", ".svg": "image/svg+xml",
@@ -35,4 +36,4 @@ createServer((request, response) => {
   const stream = createReadStream(file);
   stream.on("error", () => response.destroy());
   (zip ? stream.pipe(createGzip()) : stream).pipe(response);
-}).listen(port, "127.0.0.1", () => console.log(`CONCREBOX en 127.0.0.1:${port}`));
+}).listen(port, host, () => console.log(`CONCREBOX en ${host}:${port}`));
