@@ -1005,6 +1005,7 @@ export function LandingPage() {
           <div className="footer__bottom">
             <span>© {new Date().getFullYear()} CONCREBOX PTY</span>
             <span>Construcción modular · Panamá</span>
+            <span>© {new Date().getFullYear()} NovaSoftware Technologies</span>
             <a
               href="#inicio"
             >
