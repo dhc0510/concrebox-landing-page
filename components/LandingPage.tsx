@@ -29,10 +29,10 @@ import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 import { CatalogSection } from "./CatalogSection";
-import { HouseBuilder } from "./house/HouseBuilder";
 import { LotPlanner } from "./LotPlanner";
 import { ThemeToggle } from "./ThemeToggle";
 import { ChatAssistant } from "./ChatAssistant";
+import { FloatingGuard } from "./FloatingGuard";
 
 const whatsapp =
   "https://wa.me/50768272867?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20CONCREBOX%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20casas%20modulares.";
@@ -496,7 +496,12 @@ export function LandingPage() {
 
       <section className="system section">
         <div className="system__image-wrap">
-          <HouseBuilder />
+          <Image
+            src="/images/system-optimized.jpg"
+            alt="Sistema estructural modular de precisión CONCREBOX"
+            fill
+            sizes="(max-width: 900px) 100vw, 52vw"
+          />
           <div className="system__image-label">
             <span>Precisión en planta</span>
             <PanelsTopLeft size={19} />
@@ -1026,6 +1031,7 @@ export function LandingPage() {
         <span>Hablemos</span>
       </a>
       <ChatAssistant />
+      <FloatingGuard />
     </main>
   );
 }

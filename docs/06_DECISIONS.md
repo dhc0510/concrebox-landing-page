@@ -78,6 +78,6 @@ Sumar las 9 casas del PDF 2025 a las 14 del PDF 2026, sin filtro de año. Precio
 Servicio aparte en Cloudflare porque la página no tiene servidor y la clave no puede llegar al navegador. Respuestas revisadas por código además de las instrucciones, porque la IA puede equivocarse. Un tercer modelo de IA se probó y se descartó por incluir una casa fuera del presupuesto.
 
 
-## Casa 3D genérica y terreno por medidas — 2026-12-27
+## Terreno por medidas, sin casa 3D — 2026-12-27
 
-El catálogo cambia, así que la pieza principal es una casa ilustrativa y no un modelo en venta. El terreno usa solo el largo y el ancho de cada plano: agregar un modelo pide datos, no un modelo 3D nuevo. Se descartaron las maquetas por modelo por su costo de mantenimiento.
+El catálogo cambia, así que lo interactivo usa datos de cada ficha: agregar un modelo pide el largo y el ancho de su plano. El usuario descartó la casa ilustrativa en 3D porque cargó mal en su iPhone, mostraba una sola casa y no dejaba apreciar los modelos. Tampoco se hacen maquetas por modelo.

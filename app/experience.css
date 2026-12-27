@@ -1,106 +1,4 @@
-/* Contenido interactivo: casa en 3D, terreno a escala y catálogo corto. Mobile first. */
-
-/* ---------- Casa que se arma ---------- */
-.system .system__image-wrap { display: flex; min-height: 0; }
-.system .system__image-wrap::after,
-.system .system__image-wrap:has(.is-3d, .house__offer) .system__image-label { display: none; }
-.house { position: relative; display: flex; width: 100%; flex-direction: column; background: #12171a; color: #f1f0e9; }
-.house__stage {
-  position: relative;
-  min-height: 430px;
-  flex: 1;
-  overflow: hidden;
-  background:
-    radial-gradient(75% 42% at 24% 40%, rgba(233, 164, 92, 0.42), transparent 72%),
-    linear-gradient(180deg, #1c2a35 0%, #40505a 34%, #6e6257 50%, #1a2024 74%, #12171a 100%);
-}
-.system .house .house__photo { z-index: 1; object-fit: cover; transition: opacity 0.8s ease; }
-.house.is-3d .house__photo { opacity: 0; pointer-events: none; }
-.system__image-wrap:hover .house__photo { transform: none; }
-.house__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: grab;
-  touch-action: pan-y;
-  transition: opacity 0.8s ease;
-}
-.house__canvas:active { cursor: grabbing; }
-.house.is-3d .house__canvas { opacity: 1; }
-.house__canvas:focus-visible { outline: 3px solid var(--gold-pale); outline-offset: -5px; }
-.house__hint {
-  position: absolute;
-  bottom: 22px;
-  left: 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: #f1f0e9;
-  font-size: 12px;
-  font-weight: 600;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.house__hint.is-done { opacity: 0; }
-.house__turn { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 8px; }
-.house__turn button,
-.house__switch {
-  display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(13, 13, 13, 0.62);
-  color: #fff;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 700;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-.house__switch { position: absolute; z-index: 3; top: 16px; right: 16px; padding: 0 16px; }
-.house__turn button:hover,
-.house__switch:hover { background: var(--gold); color: var(--ink); }
-.house__offer { position: absolute; z-index: 3; bottom: 24px; left: 20px; gap: 10px; }
-
-.house__panel { padding: 22px 20px 26px; border-top: 1px solid rgba(255, 255, 255, 0.12); background: #12171a; }
-.house__range > span { display: flex; justify-content: space-between; color: #d8d6cd; font-size: 12px; }
-.house__range b { font-weight: 600; }
-.house__range input,
-.lot-measure input[type="range"] { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--gold); cursor: pointer; }
-.house__parts,
-.house__finishes div { display: flex; flex-wrap: wrap; gap: 8px; }
-.house__parts { margin-top: 4px; }
-.house__parts button,
-.house__finishes button {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  border-radius: 999px;
-  background: transparent;
-  color: #f1f0e9;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-}
-.house__parts button:hover,
-.house__finishes button:hover { border-color: var(--gold-pale); }
-.house__parts button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
-.house__finishes button[aria-pressed="true"] { border-color: var(--gold-pale); box-shadow: inset 0 0 0 1px var(--gold-pale); }
-.house__finishes i { width: 18px; height: 18px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 50%; }
-.house__text { min-height: 3.2em; margin: 14px 0 12px; color: #c9c8bf; font-size: 14px; }
-.house__finishes > span { display: block; margin-bottom: 9px; color: #d8d6cd; font-size: 12px; font-weight: 600; }
-.house__panel small { display: block; margin-top: 16px; color: #a5a79e; font-size: 12px; }
+/* Contenido interactivo: terreno a escala y catálogo corto. Mobile first. */
 
 /* ---------- Pruébala en tu terreno ---------- */
 .lot .section-heading h2:focus { outline: none; }
@@ -169,7 +67,22 @@
   font: 700 16px var(--font-sans);
   text-align: right;
 }
-.lot-measure input[type="range"] { grid-column: 1 / -1; height: 36px; }
+.lot-measure input[type="range"] {
+  --done: calc((var(--value) - var(--min)) / (var(--max) - var(--min)) * 100%);
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.lot-measure input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) var(--done), var(--border) var(--done)); }
+.lot-measure input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--gold) var(--done), var(--border) var(--done)); }
+.lot-measure input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; border: 3px solid var(--surface); border-radius: 50%; background: var(--gold); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); -webkit-appearance: none; }
+.lot-measure input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid var(--surface); border-radius: 50%; background: var(--gold); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
 .lot__count { margin: 18px 0 12px; color: var(--text-muted); font-size: 14px; }
 .lot__count strong { margin-right: 4px; color: var(--accent-text); font: 500 34px/1 var(--font-display); }
 .lot__models {
@@ -261,21 +174,15 @@
 }
 .model-modal__footer .model-modal__lot:hover { border-color: var(--gold); }
 
-.house button:focus-visible,
-.house input:focus-visible,
 .lot button:focus-visible,
 .lot input:focus-visible,
 .lot a:focus-visible,
 .catalog__more button:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; }
-.house button:focus-visible,
-.house input:focus-visible,
 .lot__board button:focus-visible { outline-color: var(--gold-pale); }
 
 @media (min-width: 600px) {
   .lot__measures { grid-template-columns: 1fr 1fr; }
   .lot__measures .lot-measure:last-child { grid-column: 1 / -1; }
-  .house__panel { padding: 26px 34px 30px; }
-  .house__stage { min-height: 520px; }
 }
 @media (min-width: 761px) {
   .catalog .catalog-grid:not(.is-expanded) > .catalog-card:nth-child(-n + 6) { display: block; }
@@ -292,11 +199,9 @@
   .model-modal__thumbnails { width: 100%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
-  .house__stage { min-height: 320px; }
   .lot-map { height: 300px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .house__photo, .house__canvas { transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
@@ -304,3 +209,18 @@
   .lot__tools { gap: 6px; padding-inline: 12px 6px; font-size: 12px; white-space: nowrap; }
   .lot__tools button { padding-inline: 10px; }
 }
+
+/* ---------- Botones flotantes: se apartan si tapan texto o controles ---------- */
+.chat-launcher,
+.floating-whatsapp { transition: transform 0.28s ease; }
+:root:is([data-flotantes="compact"], [data-flotantes="peek"]) :is(.chat-launcher, .floating-whatsapp) { width: 49px; height: 49px; justify-content: center; padding: 0; }
+:root:is([data-flotantes="compact"], [data-flotantes="peek"]) :is(.chat-launcher, .floating-whatsapp) > span { display: none; }
+/* Quedan 14 px a la vista, dentro del margen de la página. */
+:root[data-flotantes="peek"] :is(.chat-launcher, .floating-whatsapp) { transform: translateX(calc(100% + var(--edge) - 14px)); }
+:root[data-flotantes="peek"] :is(.chat-launcher, .floating-whatsapp):is(:hover, :focus-visible) { transform: none; }
+:root { --edge: 15px; }
+@media (min-width: 701px) { :root { --edge: 24px; } }
+@media (max-width: 700px) and (max-height: 600px) {
+  :root[data-flotantes="peek"] .chat-launcher:not(:hover, :focus-visible) { transform: translate(calc(100% + 60px), -59px); }
+}
+@media (prefers-reduced-motion: reduce) { .chat-launcher, .floating-whatsapp { transition: none; } }

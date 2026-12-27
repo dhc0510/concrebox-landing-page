@@ -73,6 +73,7 @@ function Measure({
         step={step}
         value={value}
         aria-label={`${label}, en metros`}
+        style={{ "--value": value, "--min": min, "--max": max } as React.CSSProperties}
         onChange={(event) => {
           setDraft(null);
           onChange(Number(event.target.value));

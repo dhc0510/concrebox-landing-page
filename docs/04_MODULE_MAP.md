@@ -72,8 +72,7 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 
 ## Experiencia interactiva — 2026-12-27
 
-- `components/house/HouseBuilder.tsx`: controles de la casa en 3D y respaldo con foto.
-- `components/house/scene.ts`: escena, capas, luces y acabados. Se descarga aparte.
 - `components/LotPlanner.tsx` y `data/terreno.ts`: terreno a escala, cálculo de espacio y evento para probar un modelo.
-- `app/experience.css`: estilos de las tres piezas.
+- `components/FloatingGuard.tsx`: aparta los botones flotantes del contenido.
+- `app/experience.css`: estilos de estas piezas.
 - `scripts/preview.mjs`: sirve `out/` en esta computadora.
