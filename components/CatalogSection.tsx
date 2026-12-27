@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
   catalogCollection,
   type CatalogModel,
@@ -72,6 +73,14 @@ function modelHasAmenity(model: CatalogModel, amenity: CatalogAmenityFilter) {
   return true;
 }
 
+/** Modelos visibles antes de pedir el resto. El CSS usa estos mismos límites. */
+const firstOnPhone = 4;
+const firstOnDesktop = 6;
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (update: () => void) => { finished: Promise<void> };
+};
+
 export function CatalogSection() {
   const [filter, setFilter] = useState<CatalogFilter>("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -83,6 +92,9 @@ export function CatalogSection() {
   const [sort, setSort] = useState<CatalogSort>("price-asc");
   const [selectedModel, setSelectedModel] = useState<CatalogModel | null>(null);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [grown, setGrown] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const gridRef = useRef<HTMLDivElement>(null);
   const activeCatalog = catalogCollection;
 
   const priceCeiling = useMemo(
@@ -163,12 +175,44 @@ export function CatalogSection() {
     setSelectedModel(model);
   };
 
+  /** La foto de la tarjeta crece hasta abrir la ficha. Sin soporte, la ficha abre como siempre. */
+  const openFromCard = (model: CatalogModel, imageIndex: number, photo: HTMLElement | null) => {
+    const page = document as ViewTransitionDocument;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!photo || !page.startViewTransition || calm) {
+      setGrown(false);
+      openGallery(model, imageIndex);
+      return;
+    }
+    photo.style.setProperty("view-transition-name", "ficha-foto");
+    page
+      .startViewTransition(() => {
+        photo.style.removeProperty("view-transition-name");
+        flushSync(() => {
+          setGrown(true);
+          openGallery(model, imageIndex);
+        });
+      })
+      .finished.catch(() => {});
+  };
+
+  const toggleExpanded = () => {
+    if (!expanded) {
+      setExpanded(true);
+      return;
+    }
+    setExpanded(false);
+    gridRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  };
+
   // El asistente abre la galería del modelo que recomienda.
   useEffect(() => {
     const onOpenModel = (event: Event) => {
       const id = (event as CustomEvent<number>).detail;
       const model = catalogCollection.models.find((item) => item.id === id);
-      if (model) openGallery(model, 0);
+      if (!model) return;
+      setGrown(false);
+      openGallery(model, 0);
     };
     window.addEventListener(openModelEvent, onOpenModel);
     return () => window.removeEventListener(openModelEvent, onOpenModel);
@@ -215,7 +259,12 @@ export function CatalogSection() {
             hasActiveFilters={hasActiveFilters}
           />
 
-          <motion.div layout className="catalog-grid">
+          <motion.div
+            layout="position"
+            ref={gridRef}
+            id="catalogo-modelos"
+            className={`catalog-grid ${expanded ? "is-expanded" : ""}`}
+          >
             <AnimatePresence mode="popLayout">
               {filteredModels.map((model, index) => (
                 <motion.div
@@ -231,11 +280,27 @@ export function CatalogSection() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <ModelCard model={model} onOpen={openGallery} />
+                  <ModelCard model={model} onOpen={openFromCard} />
                 </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
+
+          {filteredModels.length > firstOnPhone && (
+            <div
+              className={`catalog__more ${filteredModels.length <= firstOnDesktop ? "is-phone-only" : ""}`}
+            >
+              <button
+                type="button"
+                aria-expanded={expanded}
+                aria-controls="catalogo-modelos"
+                onClick={toggleExpanded}
+              >
+                {expanded ? "Ver menos modelos" : `Ver los ${filteredModels.length} modelos`}
+                <ChevronDown size={17} />
+              </button>
+            </div>
+          )}
 
           <Reveal className="catalog__footer">
             <div className="catalog__cta-box">
@@ -263,6 +328,7 @@ export function CatalogSection() {
         key={`${selectedModel?.id ?? "closed"}-${selectedModel?.name ?? ""}-${selectedImage}`}
         model={selectedModel}
         initialImage={selectedImage}
+        grown={grown}
         onClose={() => setSelectedModel(null)}
       />
     </>

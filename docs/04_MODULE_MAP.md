@@ -68,3 +68,12 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 - `asistente/`: servicio, información y pruebas. Tiene su propio `package.json`.
 - `components/ChatAssistant.tsx`, `ChatPanel.tsx`, `ChatFigure.tsx` y `app/chat.css`: botón, conversación y personaje. El panel se descarga al abrirlo.
 - `data/asistente.ts`: dirección del servicio y evento que abre la galería de un modelo.
+
+
+## Experiencia interactiva — 2026-12-27
+
+- `components/house/HouseBuilder.tsx`: controles de la casa en 3D y respaldo con foto.
+- `components/house/scene.ts`: escena, capas, luces y acabados. Se descarga aparte.
+- `components/LotPlanner.tsx` y `data/terreno.ts`: terreno a escala, cálculo de espacio y evento para probar un modelo.
+- `app/experience.css`: estilos de las tres piezas.
+- `scripts/preview.mjs`: sirve `out/` en esta computadora.

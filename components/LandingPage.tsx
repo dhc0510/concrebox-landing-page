@@ -29,6 +29,8 @@ import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 import { CatalogSection } from "./CatalogSection";
+import { HouseBuilder } from "./house/HouseBuilder";
+import { LotPlanner } from "./LotPlanner";
 import { ThemeToggle } from "./ThemeToggle";
 import { ChatAssistant } from "./ChatAssistant";
 
@@ -494,12 +496,7 @@ export function LandingPage() {
 
       <section className="system section">
         <div className="system__image-wrap">
-          <Image
-            src="/images/system-optimized.jpg"
-            alt="Sistema estructural modular de precisión CONCREBOX"
-            fill
-            sizes="(max-width: 900px) 100vw, 52vw"
-          />
+          <HouseBuilder />
           <div className="system__image-label">
             <span>Precisión en planta</span>
             <PanelsTopLeft size={19} />
@@ -582,6 +579,8 @@ export function LandingPage() {
       </section>
 
       <CatalogSection />
+
+      <LotPlanner />
 
       <section id="proceso" className="process section">
         <div className="container">

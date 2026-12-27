@@ -5,6 +5,16 @@ export type CatalogImage = {
   label: "Fachada" | "Interior" | "Plano";
 };
 
+/** Medidas exteriores en metros, con terraza y garaje, leídas del plano del modelo. */
+export type CatalogFootprint = {
+  width: number;
+  depth: number;
+  /** El plano no trae la cota completa: se midió a escala y falta confirmarla. */
+  approximate?: boolean;
+  /** Parte del plano que ocupa la casa, en fracciones: izquierda, arriba, derecha y abajo. */
+  planCrop?: [number, number, number, number];
+};
+
 export type CatalogModel = {
   id: number;
   name: string;
@@ -14,6 +24,8 @@ export type CatalogModel = {
   images: CatalogImage[];
   features: string[];
   description: string;
+  /** Sin este dato el modelo sigue en el catálogo, pero no aparece en «Pruébala en tu terreno». */
+  footprint?: CatalogFootprint;
   bedrooms: number;
   hasTerrace: boolean;
   compact: boolean;
@@ -48,6 +60,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza"
     ],
     "description": "Alojamiento compacto tipo A-Frame para una o dos personas, con cocina abierta y terraza.",
+    "footprint": { "width": 6.71, "depth": 3.66, "planCrop": [0.1098, 0.1865, 0.8767, 0.8036] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -80,6 +93,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza"
     ],
     "description": "Diseño compacto, moderno y funcional para una o dos personas, con sala, cocina y terraza.",
+    "footprint": { "width": 4.88, "depth": 6.1, "planCrop": [0.1695, 0.1567, 0.7692, 0.8361] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -118,6 +132,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza"
     ],
     "description": "Modelo compacto para parejas o viajeros individuales, disponible con piedra clara u oscura.",
+    "footprint": { "width": 4.88, "depth": 6.1, "planCrop": [0.1338, 0.1305, 0.8352, 0.8606] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -150,6 +165,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza"
     ],
     "description": "Diseño contemporáneo con elementos cálidos y naturales para casas de descanso o alojamiento turístico.",
+    "footprint": { "width": 4.88, "depth": 6.1, "planCrop": [0.1255, 0.1448, 0.8215, 0.8214] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -193,6 +209,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza posterior"
     ],
     "description": "Modelo compacto con cocina, un dormitorio, un baño y terraza posterior.",
+    "footprint": { "width": 9, "depth": 3, "planCrop": [0.1673, 0.29, 0.9036, 0.7148] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -225,6 +242,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza frontal"
     ],
     "description": "Vivienda de un nivel que optimiza el espacio interior y lo integra con una amplia terraza frontal.",
+    "footprint": { "width": 10.52, "depth": 7.1, "approximate": true, "planCrop": [0, 0.1887, 1, 0.8507] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -257,6 +275,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza exterior"
     ],
     "description": "Vivienda de un nivel que combina espacios sociales amplios con privacidad en la zona de descanso.",
+    "footprint": { "width": 10, "depth": 7.2, "planCrop": [0.056, 0.1386, 1, 0.848] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -289,6 +308,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza perimetral en U"
     ],
     "description": "Vivienda de un nivel con circulación central que conecta los ambientes y una terraza perimetral en forma de U.",
+    "footprint": { "width": 10.98, "depth": 8.45, "approximate": true, "planCrop": [0, 0.1408, 1, 0.8959] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": true
@@ -320,6 +340,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza amplia"
     ],
     "description": "Vivienda de un nivel con distribución funcional y simétrica que aprovecha el espacio disponible.",
+    "footprint": { "width": 13.64, "depth": 5.66, "planCrop": [0.0844, 0.1475, 0.9196, 0.8755] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": true
@@ -353,6 +374,7 @@ export const catalogModels: CatalogModel[] = [
       "Terrazas exteriores"
     ],
     "description": "Residencia de una planta que separa las áreas sociales y privadas e incorpora dos terrazas exteriores.",
+    "footprint": { "width": 11.5, "depth": 10.05, "approximate": true, "planCrop": [0.1415, 0.0651, 0.8373, 0.9024] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -386,6 +408,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza frontal"
     ],
     "description": "Distribución simétrica con áreas sociales y de servicio en el centro y recámaras privadas en ambos extremos.",
+    "footprint": { "width": 12.2, "depth": 8.46, "planCrop": [0.1141, 0.1366, 0.9211, 0.9614] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -419,6 +442,7 @@ export const catalogModels: CatalogModel[] = [
       "Piscina no incluida en el precio"
     ],
     "description": "Vivienda de un nivel con iluminación y ventilación natural y circulación central entre las zonas privada y social. La piscina ilustrada no está incluida en el precio indicado.",
+    "footprint": { "width": 9.16, "depth": 14.16, "approximate": true, "planCrop": [0.1426, 0.124, 0.8128, 0.916] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -452,6 +476,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza amplia"
     ],
     "description": "Vivienda de un nivel con distribución práctica y eficiente, iluminación natural y circulación central que conecta las habitaciones con la terraza exterior.",
+    "footprint": { "width": 12.32, "depth": 11.2, "approximate": true, "planCrop": [0.0235, 0.112, 1, 0.9197] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -505,6 +530,7 @@ export const catalogModels: CatalogModel[] = [
       "Garaje de 32.87 m²"
     ],
     "description": "Vivienda con áreas sociales, estudio, recámara de servicio, espacios de almacenamiento y garaje.",
+    "footprint": { "width": 16.5, "depth": 14.1, "approximate": true, "planCrop": [0.1988, 0.0204, 0.8038, 0.9025] },
     "bedrooms": 3,
     "hasTerrace": true,
     "compact": false
@@ -537,6 +563,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza de madera"
     ],
     "description": "Vivienda compacta con dormitorio matrimonial, baño, sala integrada con cocina y terraza de madera.",
+    "footprint": { "width": 3.66, "depth": 12, "planCrop": [0.2551, 0.073, 0.7537, 0.9123] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -568,6 +595,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza frontal"
     ],
     "description": "Vivienda compacta con un dormitorio, un baño, cocina abierta conectada a la sala y terraza frontal.",
+    "footprint": { "width": 3.66, "depth": 12, "planCrop": [0.2429, 0.0623, 0.7624, 0.9092] },
     "bedrooms": 1,
     "hasTerrace": true,
     "compact": true
@@ -600,6 +628,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza frontal"
     ],
     "description": "Casa con dos dormitorios, baño completo y cocina abierta integrada a la sala, con amplia terraza frontal.",
+    "footprint": { "width": 11.98, "depth": 5.66, "planCrop": [0.1267, 0.1627, 0.8586, 0.7265] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -633,6 +662,7 @@ export const catalogModels: CatalogModel[] = [
       "Pórtico frontal"
     ],
     "description": "Vivienda familiar con tres dormitorios, dos baños completos, cocina conectada a la sala de estar, cochera y pórtico frontal.",
+    "footprint": { "width": 12, "depth": 9.82, "planCrop": [0.1102, 0.1231, 0.9095, 0.8709] },
     "bedrooms": 3,
     "hasTerrace": false,
     "compact": false
@@ -666,6 +696,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza frontal"
     ],
     "description": "Casa de un nivel con tres dormitorios, baño completo, sala de estar, comedor y cocina de concepto abierto, con terraza frontal y techo inclinado.",
+    "footprint": { "width": 12, "depth": 10.32, "planCrop": [0.1037, 0.1273, 0.8537, 0.861] },
     "bedrooms": 3,
     "hasTerrace": true,
     "compact": false
@@ -698,6 +729,7 @@ export const catalogModels: CatalogModel[] = [
       "Terrazas exteriores"
     ],
     "description": "Casa con dos dormitorios, baño completo y cocina con isla central integrada a la sala; terrazas exteriores y ventanales de piso a techo.",
+    "footprint": { "width": 10.32, "depth": 12, "planCrop": [0.1656, 0.1333, 0.873, 0.9059] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -730,6 +762,7 @@ export const catalogModels: CatalogModel[] = [
       "Terraza amplia"
     ],
     "description": "Vivienda de un nivel con dos dormitorios, baño completo y sala de estar integrada a la cocina, con estructura elevada y amplia terraza.",
+    "footprint": { "width": 10.32, "depth": 13, "planCrop": [0.1025, 0.1256, 0.8571, 0.8707] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -762,6 +795,7 @@ export const catalogModels: CatalogModel[] = [
       "Terrazas exteriores"
     ],
     "description": "Casa con dos dormitorios, un baño, cocina, área de pilas y terrazas exteriores, con techos inclinados y grandes ventanales.",
+    "footprint": { "width": 14.01, "depth": 11.16, "planCrop": [0.2001, 0.1506, 0.8606, 0.9558] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false
@@ -794,6 +828,7 @@ export const catalogModels: CatalogModel[] = [
       "Piscina de 12 m²"
     ],
     "description": "Casa con dos dormitorios, cada uno con baño privado, cocina abierta con isla central y terraza con pérgola conectada a una piscina de 12 m².",
+    "footprint": { "width": 11.98, "depth": 8.78, "approximate": true, "planCrop": [0.1126, 0.1314, 0.8865, 0.886] },
     "bedrooms": 2,
     "hasTerrace": true,
     "compact": false

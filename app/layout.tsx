@@ -9,6 +9,7 @@ import "./globals.css";
 import "./catalog.css";
 import "./theme.css";
 import "./chat.css";
+import "./experience.css";
 
 const siteUrl = "https://concreboxpty.com";
 const canonicalUrl = `${siteUrl}/`;

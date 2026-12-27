@@ -83,3 +83,16 @@ Reemplazadas sus cuatro imágenes por originales del usuario con variantes WebP 
 ## Asistente con IA — 2026-12-26
 
 Chat del catálogo y de la marca, publicado con autorización del usuario. `data/asistente.ts` guarda la dirección del servicio; vacía, el botón no aparece. Ubicación corregida a Parque Industrial Tocumen Storage. La imagen para compartir es ahora `public/images/concrebox-compartir.jpg`, con el personaje.
+
+
+## Experiencia interactiva — 2026-12-27
+
+Propuesta en la rama `feat/experiencia-interactiva`, sin publicar y pendiente de aprobación:
+
+- Casa ilustrativa en 3D en «Sistema constructivo»: se arma, se separa por partes, gira y cambia de acabado. No representa un modelo del catálogo.
+- «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala que se mueve y gira.
+- Catálogo corto: 4 modelos en teléfono y 6 desde tableta, con botón para ver el resto. La foto de la tarjeta crece hasta la ficha.
+
+Pendiente de confirmar con CONCREBOX: medidas aproximadas de Talamanca, Tenorio, Irazú, Arenal, Poás, Térraba y Hawai; dormitorios de Singapur (el plano muestra 2 y la ficha dice 1); capas y acabados reales; testimonios, que siguen siendo de ejemplo.
+
+Verificado en 10 tamaños de 320 a 2560 px, con ambos temas, teclado, dedo, movimiento reducido, equipo modesto y sin WebGL.

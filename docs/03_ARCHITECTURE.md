@@ -105,3 +105,12 @@ La página sigue siendo estática. El chat llama a un servicio pequeño en Cloud
 ## Parche necesario para publicar — 2026-12-26
 
 Se actualizan Next.js y eslint-config-next a 16.5.3, sharp a 0.35.6, source-map-js y semver por avisos nuevos detectados por el control de producción. Auditoría de producción: 0 vulnerabilidades. Se mantiene el umbral.
+
+
+## Experiencia interactiva — 2026-12-27
+
+- `three` (versión fija) se importa de forma dinámica cuando la sección se acerca a la pantalla. No entra en la carga inicial y dibuja solo cuando algo cambia.
+- La foto original queda debajo: se ve mientras carga, si falla WebGL y en equipos modestos o con ahorro de datos, donde el 3D se pide con un botón.
+- Las huellas de los modelos viven en `footprint`, dentro de `data/catalog.ts`. Un modelo sin huella sigue en el catálogo y no aparece en el terreno.
+- El catálogo recortado se resuelve con CSS: las 23 fichas siguen en el HTML para los buscadores.
+- La ficha usa View Transitions; sin soporte o con movimiento reducido abre como antes.

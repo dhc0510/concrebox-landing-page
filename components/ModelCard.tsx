@@ -13,7 +13,7 @@ import {
   Waves,
 } from "lucide-react";
 import type { CatalogModel } from "@/data/catalog";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 function FeatureIcon({ feature }: { feature: string }) {
   const normalized = feature.toLowerCase();
@@ -32,10 +32,11 @@ export function ModelCard({
   onOpen,
 }: {
   model: CatalogModel;
-  onOpen: (model: CatalogModel, imageIndex: number) => void;
+  onOpen: (model: CatalogModel, imageIndex: number, photo: HTMLElement | null) => void;
 }) {
   const [activeImage, setActiveImage] = useState(0);
   const image = model.images[activeImage];
+  const mediaRef = useRef<HTMLDivElement>(null);
 
   const changeImage = (direction: 1 | -1) => {
     setActiveImage(
@@ -51,6 +52,7 @@ export function ModelCard({
   return (
     <article className="catalog-card__inner">
       <div
+        ref={mediaRef}
         className={`catalog-card__media ${
           image.label === "Plano" ? "is-plan" : ""
         }`}
@@ -68,7 +70,7 @@ export function ModelCard({
         <button
           type="button"
           className="catalog-card__zoom"
-          onClick={() => onOpen(model, activeImage)}
+          onClick={() => onOpen(model, activeImage, mediaRef.current)}
           aria-label={`Ver ${image.label.toLowerCase()} de ${model.name} en tamaño completo`}
         >
           <span>
@@ -142,7 +144,7 @@ export function ModelCard({
         <p className="catalog-card__description">{model.description}</p>
 
         <div className="catalog-card__actions">
-          <button type="button" onClick={() => onOpen(model, 0)}>
+          <button type="button" onClick={() => onOpen(model, activeImage, mediaRef.current)}>
             Ver detalles <Expand size={15} />
           </button>
           <a

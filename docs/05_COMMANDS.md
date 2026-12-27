@@ -159,3 +159,8 @@ Desde `asistente/`, con `npm ci` hecho ahí y en la raíz:
 - `npm run probar`: compila y abre la página con el chat en `http://localhost:3190`. No publica.
 - `npm test`: pruebas sin gastar cupo. `npm run evaluar`: preguntas reales, gasta cupo.
 - `npm run publicar`: publica el servicio en Cloudflare y conecta la página en esta carpeta. Repetir al cambiar el catálogo, la marca o la información extra. Después se despliega la página.
+
+
+## Ver la versión compilada — 2026-12-27
+
+`npm run build` y luego `node scripts/preview.mjs 4320`. Abre solo en esta computadora, en el puerto 4320.

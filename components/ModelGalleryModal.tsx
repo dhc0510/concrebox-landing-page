@@ -2,17 +2,21 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, MessageCircle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, Ruler, X } from "lucide-react";
 import type { CatalogModel } from "@/data/catalog";
+import { tryOnLotEvent } from "@/data/terreno";
 import { useEffect, useRef, useState } from "react";
 
 export function ModelGalleryModal({
   model,
   initialImage,
+  grown,
   onClose,
 }: {
   model: CatalogModel | null;
   initialImage: number;
+  /** La foto de la tarjeta ya hace la entrada: la ficha no repite su animación. */
+  grown: boolean;
   onClose: () => void;
 }) {
   const [activeImage, setActiveImage] = useState(initialImage);
@@ -72,7 +76,7 @@ export function ModelGalleryModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="model-modal-title"
-          initial={{ opacity: 0 }}
+          initial={grown ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onMouseDown={(event) => {
@@ -81,7 +85,7 @@ export function ModelGalleryModal({
         >
           <motion.div
             className="model-modal__dialog"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            initial={grown ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.98 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
@@ -111,6 +115,14 @@ export function ModelGalleryModal({
                 model.images[activeImage].label === "Plano" ? "is-plan" : ""
               }`}
             >
+              {/* Vista previa ya descargada, mientras llega la de alta resolución. */}
+              <Image
+                key={model.images[activeImage].src}
+                src={model.images[activeImage].src}
+                alt=""
+                fill
+                sizes="95vw"
+              />
               <Image
                 src={model.images[activeImage].fullSrc}
                 alt={`${model.images[activeImage].label} de ${model.name}`}
@@ -166,6 +178,23 @@ export function ModelGalleryModal({
                   </button>
                 ))}
               </div>
+              {model.footprint && (
+                <button
+                  type="button"
+                  className="model-modal__lot"
+                  onClick={() => {
+                    onClose();
+                    // Espera a que la ficha devuelva el desplazamiento a la página.
+                    window.setTimeout(
+                      () => window.dispatchEvent(new CustomEvent(tryOnLotEvent, { detail: model.id })),
+                      360,
+                    );
+                  }}
+                >
+                  <Ruler size={17} />
+                  Probar en mi terreno
+                </button>
+              )}
               <a href={whatsapp} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={17} />
                 Consultar este modelo
