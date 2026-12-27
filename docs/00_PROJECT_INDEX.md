@@ -73,7 +73,6 @@ Contenido administrado automáticamente. No editar dentro de los marcadores.
 - `README.md` — archivo
 - `scripts` — directorio
 - `tsconfig.json` — archivo
-- `tsconfig.tsbuildinfo` — archivo
 <!-- AUTO-GENERATED:END estructura-detectada -->
 
 ## Mapeo de cambios a documentación

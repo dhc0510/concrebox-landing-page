@@ -1,4 +1,5 @@
-import type { ChangeEvent, FormEvent } from "react";
+import { SlidersHorizontal } from "lucide-react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 
 export type CatalogFilter =
   | "all"
@@ -59,6 +60,7 @@ export function ModelFilters({
   onClear: () => void;
   hasActiveFilters: boolean;
 }) {
+  const [more, setMore] = useState(false);
   const formattedMaxPrice = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 0,
   }).format(maxPrice);
@@ -69,7 +71,7 @@ export function ModelFilters({
   };
 
   return (
-    <div className="catalog-filters" aria-label="Filtrar modelos">
+    <div id="ver-modelos" className="catalog-filters" aria-label="Filtrar modelos">
       <div className="catalog-filters__top">
         <div className="catalog-filters__list" role="group">
           {filters.map((filter) => (
@@ -89,7 +91,17 @@ export function ModelFilters({
         </span>
       </div>
 
-      <div className="catalog-filters__advanced">
+      <button
+        type="button"
+        className="catalog-filters__more"
+        aria-expanded={more}
+        aria-controls="catalogo-filtros"
+        onClick={() => setMore(!more)}
+      >
+        <SlidersHorizontal size={18} aria-hidden="true" /> {more ? "Ocultar filtros" : "Buscar y filtrar por precio"}
+      </button>
+
+      <div id="catalogo-filtros" className={`catalog-filters__advanced ${more ? "is-open" : ""}`}>
         <label className="catalog-filter-field catalog-filter-field--search">
           <span>Buscar</span>
           <input

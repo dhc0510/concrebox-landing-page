@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { assistantUrl } from "@/data/asistente";
+import { assistantUrl, openChatEvent } from "@/data/asistente";
 import { ChatFigure } from "./ChatFigure";
 
 const ChatPanel = dynamic(() => import("./ChatPanel").then((m) => m.ChatPanel), {
@@ -13,13 +13,24 @@ const ChatPanel = dynamic(() => import("./ChatPanel").then((m) => m.ChatPanel), 
 export function ChatAssistant() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const returnFocus = useRef(false);
 
   useEffect(() => {
     if (open || !returnFocus.current) return;
     returnFocus.current = false;
-    buttonRef.current?.focus({ preventScroll: true });
+    (openerRef.current ?? buttonRef.current)?.focus({ preventScroll: true });
+    openerRef.current = null;
   }, [open]);
+
+  useEffect(() => {
+    const onOpen = () => {
+      openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setOpen(true);
+    };
+    window.addEventListener(openChatEvent, onOpen);
+    return () => window.removeEventListener(openChatEvent, onOpen);
+  }, []);
 
   const close = useCallback((focusButton = true) => {
     returnFocus.current = focusButton;

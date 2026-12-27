@@ -1,16 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowDown,
   ArrowRight,
-  Check,
   ChevronDown,
   Clock3,
   Compass,
   DollarSign,
   Factory,
+  House,
   Mail,
   MapPin,
   Menu,
@@ -24,10 +23,12 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
+import { HeroScene } from "./HeroScene";
+import { QuickBar } from "./QuickBar";
 import { CatalogSection } from "./CatalogSection";
 import { LotPlanner } from "./LotPlanner";
 import { ThemeToggle } from "./ThemeToggle";
@@ -58,13 +59,13 @@ function InstagramIcon({ size = 24 }: { size?: number }) {
 }
 
 const navItems = [
-  ["Inicio", "#inicio"],
-  ["Preguntas frecuentes", "#faq"],
+  ["Modelos", "#ver-modelos"],
+  ["Mi terreno", "#terreno"],
   ["Beneficios", "#beneficios"],
-  ["Modelos", "#modelos"],
-  ["Catálogo", "#catalogo"],
+  ["Tipos de casa", "#modelos"],
   ["Proceso", "#proceso"],
   ["Inversión", "#inversion"],
+  ["Preguntas frecuentes", "#faq"],
   ["Contacto", "#contacto"],
 ];
 
@@ -272,14 +273,6 @@ export function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null);
-  const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.86], [1, 0.2]);
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
@@ -347,8 +340,16 @@ export function LandingPage() {
                 <X />
               </button>
             </div>
+            <div className="mobile-menu__main">
+              <a href="#ver-modelos" onClick={() => setMenuOpen(false)}>
+                <House size={26} aria-hidden="true" /> Ver modelos
+              </a>
+              <a href="#terreno" onClick={() => setMenuOpen(false)}>
+                <Ruler size={26} aria-hidden="true" /> Probar en mi terreno
+              </a>
+            </div>
             <nav>
-              {navItems.map(([label, href], index) => (
+              {navItems.slice(2).map(([label, href], index) => (
                 <motion.a
                   key={label}
                   href={href}
@@ -357,94 +358,25 @@ export function LandingPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
                 >
-                  <span>0{index + 1}</span>
                   {label}
+                  <ArrowRight size={18} aria-hidden="true" />
                 </motion.a>
               ))}
             </nav>
-            <WhatsAppButton>Empezar mi proyecto</WhatsAppButton>
+            <div className="mobile-menu__actions">
+              <a className="hero-action hero-action--main" href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={20} aria-hidden="true" /> <span>Cotizar mi proyecto</span>
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <section id="inicio" ref={heroRef} className="hero">
-        <motion.div className="hero__image" style={{ y: heroY, opacity: heroOpacity }}>
-          <Image
-            src="/images/hero-optimized.jpg"
-            alt="Casa modular de lujo CONCREBOX rodeada de naturaleza tropical"
-            fill
-            priority
-            sizes="100vw"
-          />
-        </motion.div>
-        <div className="hero__overlay" />
-        <div className="hero__grain" />
-        <div className="hero__content">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="hero__kicker"
-          >
-            Arquitectura modular · Panamá
-          </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Casas modulares
-            <br />
-            construidas para tu
-            <br />
-            terreno y estilo de vida
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.42 }}
-          >
-            En CONCREBOX diseñamos y desarrollamos viviendas modulares que pueden ser
-            transportadas o construidas directamente en sitio, combinando diseño moderno,
-            eficiencia constructiva y personalización.
-          </motion.p>
-          <motion.div
-            className="hero__actions"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55 }}
-          >
-            <WhatsAppButton>Cotizar mi proyecto</WhatsAppButton>
-            <a
-              className="button button--ghost"
-              href="#modelos"
-            >
-              Ver modelos <ArrowDown size={17} />
-            </a>
-          </motion.div>
-        </div>
-        <div className="hero__facts">
-          {[
-            "Transportables o en sitio",
-            "Diseño personalizable",
-            "Construcción eficiente",
-            "Adaptadas a tu terreno",
-          ].map((fact, index) => (
-            <motion.div
-              key={fact}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 + index * 0.08 }}
-            >
-              <Check size={16} /> {fact}
-            </motion.div>
-          ))}
-        </div>
-        <div className="hero__scroll">
-          <span>Descubrir</span>
-          <i />
-        </div>
-      </section>
+      <HeroScene whatsapp={whatsapp} />
+
+      <CatalogSection />
+
+      <LotPlanner />
 
       <section id="beneficios" className="benefits section section--light">
         <div className="container">
@@ -582,10 +514,6 @@ export function LandingPage() {
           </div>
         </div>
       </section>
-
-      <CatalogSection />
-
-      <LotPlanner />
 
       <section id="proceso" className="process section">
         <div className="container">
@@ -1032,6 +960,7 @@ export function LandingPage() {
       </a>
       <ChatAssistant />
       <FloatingGuard />
+      <QuickBar whatsapp={whatsapp} />
     </main>
   );
 }

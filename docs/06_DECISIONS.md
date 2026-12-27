@@ -81,3 +81,8 @@ Servicio aparte en Cloudflare porque la página no tiene servidor y la clave no 
 ## Terreno por medidas, sin casa 3D — 2026-12-27
 
 El catálogo cambia, así que lo interactivo usa datos de cada ficha: agregar un modelo pide el largo y el ancho de su plano. El usuario descartó la casa ilustrativa en 3D porque cargó mal en su iPhone, mostraba una sola casa y no dejaba apreciar los modelos. Tampoco se hacen maquetas por modelo.
+
+
+## Inicio en escena y accesos principales — 2026-12-27
+
+El usuario pidió un inicio sorprendente que avance al deslizar y no moleste. Se usan las fotos reales de la marca en vez de un modelo 3D, y el efecto no depende de ninguna casa del catálogo. Los modelos con filtros, el terreno y el chat son lo más usado: van primero y siempre a un toque. Los accesos saltan directo, sin desplazamiento suave, para no obligar a pasar por la escena. Los botones flotantes ya no se asoman en el borde porque se percibía como un error.

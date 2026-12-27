@@ -73,6 +73,9 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 ## Experiencia interactiva — 2026-12-27
 
 - `components/LotPlanner.tsx` y `data/terreno.ts`: terreno a escala, cálculo de espacio y evento para probar un modelo.
-- `components/FloatingGuard.tsx`: aparta los botones flotantes del contenido.
+- `components/HeroScene.tsx`: inicio en escena. Fotos en `public/images/inicio/`, derivadas de `hero-optimized.jpg` e `interior-optimized.jpg` (luces apagadas y exterior de noche).
+- `components/ModelShowcase.tsx`: vitrina de casas.
+- `components/QuickBar.tsx`: barra fija de teléfono y tableta.
+- `components/FloatingGuard.tsx`: reduce los botones flotantes en escritorio.
 - `app/experience.css`: estilos de estas piezas.
 - `scripts/preview.mjs`: sirve `out/` en esta computadora.

@@ -112,4 +112,6 @@ Se actualizan Next.js y eslint-config-next a 16.5.3, sharp a 0.35.6, source-map-
 - Las huellas de los modelos viven en `footprint`, dentro de `data/catalog.ts`. Un modelo sin huella sigue en el catálogo y no aparece en el terreno.
 - El catálogo recortado se resuelve con CSS: las 23 fichas siguen en el HTML para los buscadores.
 - La ficha usa View Transitions; sin soporte o con movimiento reducido abre como antes.
-- `FloatingGuard` mide qué hay bajo los botones flotantes al desplazar y escribe `data-flotantes` (`full`, `compact` o `peek`) en `<html>`; el CSS hace el resto.
+- `HeroScene` mueve tres fotos con `transform`, `opacity` y `clip-path` según el desplazamiento, sin librerías ni video. Las coordenadas del ventanal están en píxeles de la foto: si se cambia la foto, se actualizan. Con movimiento reducido o sin JavaScript queda la foto fija con todo el texto y la vitrina debajo.
+- `ModelShowcase` lee `data/catalog.ts`: agregar, cambiar o quitar un modelo no pide tocar la vitrina.
+- `QuickBar` reemplaza los botones flotantes hasta 1100 px de ancho. En escritorio, `FloatingGuard` escribe `data-flotantes="compact"` en `<html>` cuando taparían contenido.
