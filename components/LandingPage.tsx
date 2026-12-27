@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
 import { CatalogSection } from "./CatalogSection";
@@ -1003,9 +1004,9 @@ export function LandingPage() {
             </div>
           </div>
           <div className="footer__bottom">
-            <span>© {new Date().getFullYear()} CONCREBOX PTY</span>
+            <span>© <CurrentYear /> CONCREBOX PTY</span>
             <span>Construcción modular · Panamá</span>
-            <span>© {new Date().getFullYear()} NovaSoftware Technologies</span>
+            <span>© <CurrentYear /> NovaSoftware Technologies</span>
             <a
               href="#inicio"
             >
