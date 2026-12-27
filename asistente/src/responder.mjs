@@ -51,7 +51,7 @@ export function crear({ modelos, marca, extra }) {
       if (!intento && ((r.status === 429 && espera <= 10) || r.status >= 500 || r.status === 400)) { await esperar(r.status === 429 ? espera + 0.5 : 0.5); continue; }
       // Solo el número: el detalle podría repetir la pregunta.
       console.error("Groq respondió", r.status);
-      if (r.status === 429) throw new Rechazo(429, espera > 120 ? "Por hoy ya no puedo responder más preguntas." : "Hay varias consultas a la vez. Intenta de nuevo en un minuto.");
+      if (r.status === 429) throw new Rechazo(429, espera > 120 ? "En este momento no puedo responder más preguntas. Escríbenos por WhatsApp o intenta más tarde." : "Hay varias consultas a la vez. Intenta de nuevo en un minuto.");
       throw new Rechazo(503, "El asistente no está disponible.");
     }
   }
