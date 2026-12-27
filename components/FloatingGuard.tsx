@@ -39,6 +39,7 @@ export function FloatingGuard() {
     const desktop = window.matchMedia("(min-width: 1101px)");
     const places = new Map<string, DOMRect>();
     let timer = 0;
+    let later = 0;
     let last = 0;
 
     const apply = (settled: boolean) => {
@@ -67,6 +68,9 @@ export function FloatingGuard() {
       }
       window.clearTimeout(timer);
       timer = window.setTimeout(() => apply(true), 260);
+      // Otra revisión cuando los textos terminan de aparecer.
+      window.clearTimeout(later);
+      later = window.setTimeout(() => apply(true), 950);
     };
     const reset = () => {
       delete root.dataset.flotantes;
@@ -80,6 +84,7 @@ export function FloatingGuard() {
     window.addEventListener("resize", reset);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(later);
       size.disconnect();
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", reset);

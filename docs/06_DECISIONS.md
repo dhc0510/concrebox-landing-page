@@ -91,3 +91,9 @@ El usuario pidió un inicio sorprendente que avance al deslizar y no moleste. Se
 ## Sin escena al deslizar y orden original — 2026-12-27
 
 Reemplaza la entrada anterior sobre el inicio en escena y el orden. El usuario vio la entrada a la casa al deslizar y no le gustó: quiere una interacción creativa, o un desplazamiento sencillo. También pidió volver al orden original, porque la barra de abajo y los botones del inicio ya dan acceso rápido a los modelos y al terreno. Se preparan dos inicios para comparar; al elegir se borra el otro y las páginas temporales.
+
+## Varias casas, inicio más corto y letra de los botones — 2026-12-27
+
+El usuario pidió poner más de una casa en el terreno, pensando en condominios. Las casas no se enciman: cada una toma el lugar libre más cercano, y las que dejan de caber al reducir el terreno vuelven al ampliarlo. El terreno llega a 100 m por lado.
+
+También pidió aligerar el inicio en celular: se muestra un título corto, sin la línea superior, con un botón principal y dos accesos discretos. En escritorio sigue el texto completo. Los botones conservan su forma redonda, pero su letra pasa de 7–11 px en mayúsculas a 13–16 px normal. El menú superior ya no deja ver el texto que pasa por debajo.

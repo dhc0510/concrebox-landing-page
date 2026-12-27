@@ -127,7 +127,7 @@ export function HeroDayNight() {
         <div className="hour__content">
           <div className="hour__control">
             <span className="hour__label">
-              Desliza y cambia la hora <output ref={hourRef}>9:00 p. m.</output>
+              <span>Desliza y cambia la hora</span> <output ref={hourRef}>9:00 p. m.</output>
             </span>
             <span className="hour__track">
               <Sun size={18} aria-hidden="true" />

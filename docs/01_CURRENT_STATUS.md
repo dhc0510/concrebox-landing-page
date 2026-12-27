@@ -89,7 +89,7 @@ Chat del catálogo y de la marca, publicado con autorización del usuario. `data
 
 Propuesta en la rama `feat/experiencia-interactiva`, sin publicar y pendiente de aprobación:
 
-- «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala que se mueve y gira.
+- «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala con una o varias casas (hasta 20) que se mueven, giran, ordenan y quitan sin encimarse. WhatsApp recibe la lista completa y las medidas.
 - Catálogo corto: 4 modelos en teléfono y 6 desde tableta, con botón para ver el resto. La foto de la tarjeta crece hasta la ficha.
 - Dos inicios para elegir, sin animación al deslizar: `/opcion-1/` (la casa pasa del día a la noche y se cambia la hora arrastrando) y `/opcion-2/` (la foto de cada casa del catálogo se arma por módulos y se transforma en la siguiente al tocarla). La raíz muestra la primera mientras se decide.
 - Orden de secciones de la página original, con la vitrina antes del catálogo y el terreno después.
