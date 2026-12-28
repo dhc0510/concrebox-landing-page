@@ -1,0 +1,70 @@
+name: Publicar
+
+# Unir un cambio en main lo publica en concreboxpty.com. Otras ramas no publican nada.
+# GitHub solo prueba y aprueba; el servidor es quien busca lo aprobado y lo publica.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md', 'asistente/**']
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Documentación
+        run: npm run docs:check
+      - name: Seguridad
+        run: npm run security:check
+      - name: Dependencias
+        run: npm run security:audit-deps
+      - name: Construir
+        run: npm run build
+      - name: SEO
+        run: npm run seo:check
+
+  aprobar:
+    name: Aprobar para el servidor
+    needs: pruebas
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # Sin --force: volver a correr una ejecución vieja no puede publicar una versión vieja.
+      - name: Mover la rama "publicar" a esta versión
+        run: git push origin "HEAD:refs/heads/publicar"
+
+  comprobar:
+    name: Comprobar la página real
+    needs: aprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Esperar a que se vea la versión nueva
+        run: |
+          for intento in $(seq 1 80); do
+            version=$(curl -fsS --max-time 20 "https://concreboxpty.com/version.txt?$intento" 2>/dev/null || true)
+            if [ "$version" = "$GITHUB_SHA" ] && curl -fsS --max-time 20 -o /dev/null "https://concreboxpty.com/"; then
+              echo "En línea: $GITHUB_SHA"; exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::No se publicó. Sigue en línea la versión anterior (${version:-sin dato}). El motivo está en el servidor: journalctl -u publicar@concrebox"
+          exit 1

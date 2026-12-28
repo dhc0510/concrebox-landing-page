@@ -127,7 +127,7 @@ git config --local --unset core.hooksPath
 
 ## Despliegue
 
-El despliegue automático ocurre en GitHub Actions al hacer push a `main`.
+La publicación es automática al unir en `main` (ver Despliegue en el README).
 
 No ejecutar push sin autorización explícita del usuario.
 
