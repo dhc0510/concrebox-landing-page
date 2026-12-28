@@ -36,6 +36,9 @@ test("detecta cifras inventadas y precios cruzados", () => {
   assert.ok(falla("La Casa Tokio cuesta B/. 95,000.00."));
   assert.ok(falla("La Casa Tokio cuesta B/. 48,365.50."));
   assert.ok(falla("Mide 23.5 m²."));
+  for (const dicho of ["Tengo 60 mil dólares", "hasta 60k", "60mil"]) assert.equal(falla("Hasta 60,000 tienes la Casa Bangkok.", dicho), "");
+  assert.ok(falla("Hasta 70,000 tienes la Casa Bangkok.", "Tengo 60 mil dólares"));
+  assert.ok(falla("Cuesta 60,000.00.", "de 60 metros"));
 });
 test("corrige nombres mal escritos sin tocar lo demás", () => {
   assert.equal(nombresBien("El Modelo Térrava y la Casa Dubai. La Casa New York y la Casa Bali.", modelos), "El Modelo Térraba y la Casa Dubái. La Casa New York y la Casa Bali.");
