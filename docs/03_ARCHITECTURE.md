@@ -112,7 +112,6 @@ Se actualizan Next.js y eslint-config-next a 16.5.3, sharp a 0.35.6, source-map-
 - Las huellas de los modelos viven en `footprint`, dentro de `data/catalog.ts`. Un modelo sin huella sigue en el catálogo y no aparece en el terreno.
 - El catálogo recortado se resuelve con CSS: las 23 fichas siguen en el HTML para los buscadores.
 - La ficha usa View Transitions; sin soporte o con movimiento reducido abre como antes.
-- `LandingPage` recibe el inicio en `hero`; cada página de `app/` elige cuál. `app/opcion-1` y `app/opcion-2` son temporales y llevan `noindex`.
-- `HeroDayNight` mezcla tres fotos de la misma casa con `opacity`. `HeroModules` reparte la foto en módulos con CSS 3D y la Web Animations API; en reposo solo queda la foto entera. Ninguno usa modelos 3D, video ni librerías. Con movimiento reducido quedan fijos.
+- `HeroDayNight` mezcla tres fotos de la misma casa con `opacity`, sin modelos 3D, video ni librerías. Con movimiento reducido queda fijo en la noche.
 - `ModelShowcase` lee `data/catalog.ts`: agregar, cambiar o quitar un modelo no pide tocar la vitrina.
 - `QuickBar` reemplaza los botones flotantes hasta 1100 px de ancho. En escritorio, `FloatingGuard` escribe `data-flotantes="compact"` en `<html>` cuando taparían contenido.

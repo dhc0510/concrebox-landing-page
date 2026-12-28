@@ -73,7 +73,7 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 ## Experiencia interactiva — 2026-12-27
 
 - `components/LotPlanner.tsx` y `data/terreno.ts`: terreno a escala, lugar libre para cada casa (`place`), acomodo en filas (`inRows`) y evento para probar un modelo.
-- `components/HeroCopy.tsx`: título, accesos y datos del inicio. `components/HeroDayNight.tsx` y `components/HeroModules.tsx`: los dos inicios.
+- `components/HeroCopy.tsx`: título, accesos y datos del inicio. `components/HeroDayNight.tsx`: inicio del día a la noche.
 - `public/images/inicio/`: `hora-*.webp` salen de `terrain-wide.jpg` (mediodía, tarde y noche); `interior-noche.webp`, de `interior-optimized.jpg`.
 - `data/contacto.ts`: enlace general de WhatsApp.
 - `components/ModelShowcase.tsx`: vitrina de casas.

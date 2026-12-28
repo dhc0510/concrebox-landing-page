@@ -97,3 +97,7 @@ Reemplaza la entrada anterior sobre el inicio en escena y el orden. El usuario v
 El usuario pidió poner más de una casa en el terreno, pensando en condominios. Las casas no se enciman: cada una toma el lugar libre más cercano, y las que dejan de caber al reducir el terreno vuelven al ampliarlo. El terreno llega a 100 m por lado.
 
 También pidió aligerar el inicio en celular: se muestra un título corto, sin la línea superior, con un botón principal y dos accesos discretos. En escritorio sigue el texto completo. Los botones conservan su forma redonda, pero su letra pasa de 7–11 px en mayúsculas a 13–16 px normal. El menú superior ya no deja ver el texto que pasa por debajo.
+
+## Inicio elegido: del día a la noche — 2026-12-27
+
+El usuario comparó los dos inicios en su teléfono, eligió el del día a la noche y aprobó la página. Se borró el inicio por módulos y las páginas temporales; siguen en el historial de Git (`1a60b16`). La carpeta de trabajo vuelve a ser una sola, `Projectos/concrebox-web`. Publicar queda aparte.

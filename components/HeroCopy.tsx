@@ -3,7 +3,7 @@ import { whatsapp } from "@/data/contacto";
 
 const facts = ["Transportables o en sitio", "Diseño personalizable", "Construcción eficiente", "Adaptadas a tu terreno"];
 
-/** Título y accesos del inicio, iguales en todas las versiones. En celular se muestra la forma corta. */
+/** Título y accesos del inicio. En celular se muestra la forma corta. */
 export function HeroCopy() {
   return (
     <div className="hero-copy">

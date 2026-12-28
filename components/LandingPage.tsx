@@ -23,9 +23,10 @@ import {
   Truck,
   X,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import CurrentYear from "./CurrentYear";
 import { Logo } from "./Logo";
+import { HeroDayNight } from "./HeroDayNight";
 import { Reveal } from "./Reveal";
 import { whatsapp } from "@/data/contacto";
 import { ModelShowcase } from "./ModelShowcase";
@@ -269,7 +270,7 @@ function SectionHeading({
 }
 
 /** `hero` es el inicio: se elige en cada página de `app/`. */
-export function LandingPage({ hero }: { hero: ReactNode }) {
+export function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightbox, setLightbox] = useState<(typeof gallery)[number] | null>(null);
@@ -372,7 +373,7 @@ export function LandingPage({ hero }: { hero: ReactNode }) {
         )}
       </AnimatePresence>
 
-      {hero}
+      <HeroDayNight />
 
       <section id="beneficios" className="benefits section section--light">
         <div className="container">
