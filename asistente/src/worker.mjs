@@ -51,13 +51,15 @@ export default {
       if (new URL(peticion.url).pathname !== "/chat") throw new Rechazo(404, "No disponible.");
       if (peticion.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cabeceras, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" } });
       if (peticion.method !== "POST") throw new Rechazo(405, "No disponible.");
-      if (!env.GROQ_KEY) throw new Rechazo(503, "Falta la clave del asistente.");
-      const quien = await huella(peticion.headers.get("CF-Connecting-IP") ?? "local", env.GROQ_KEY);
+      // Con las dos claves manda la de Claude. La de Groq queda para volver atrás.
+      const clave = env.CLAUDE_KEY || env.GROQ_KEY;
+      if (!clave) throw new Rechazo(503, "Falta la clave del asistente.");
+      const quien = await huella(peticion.headers.get("CF-Connecting-IP") ?? "local", clave);
       if (!(await env.POR_MINUTO.limit({ key: quien })).success) throw new Rechazo(429, "Vas muy rápido. Espera un minuto e intenta de nuevo.");
       const mensajes = conversacion(await cuerpo(peticion));
       const tope = await env.CONTADOR.get(env.CONTADOR.idFromName("sitio")).pedir(quien, Number(env.POR_VISITANTE), Number(env.POR_DIA));
       if (tope) throw new Rechazo(429, tope === "dia" ? "Por hoy ya no puedo responder más preguntas." : "Llegaste al máximo de preguntas de hoy.");
-      const { text, models, whatsapp, status } = await responder(mensajes, { clave: env.GROQ_KEY });
+      const { text, models, whatsapp, status } = await responder(mensajes, { clave });
       return Response.json({ text, models, whatsapp, status }, { headers: cabeceras });
     } catch (e) {
       const conocido = e instanceof Rechazo;

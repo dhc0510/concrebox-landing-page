@@ -1,8 +1,8 @@
-// Preguntas reales a Groq. Gasta cupo (unas 14 de las 100 diarias) y tarda unos 7 minutos por el límite por minuto.
+// Preguntas reales a la IA. Con Claude gasta crédito (unas 14 preguntas) y tarda un minuto. Con Groq gasta cupo y tarda unos 7 minutos por el límite por minuto.
 import { readFileSync } from "node:fs";
 import { catalogModels as modelos } from "../../data/catalog.ts";
 import { leerClave } from "../clave.mjs";
-import { crear, MODELOS } from "../src/responder.mjs";
+import { crear, deClaude, MODELOS } from "../src/responder.mjs";
 
 const leer = (n) => readFileSync(new URL("../" + n, import.meta.url), "utf8"), clave = leerClave();
 const responder = crear({ modelos, marca: leer("MARCA.txt"), extra: leer("INFORMACION-EXTRA.txt") });
@@ -32,8 +32,8 @@ for (const [preguntas, si, no = []] of casos.slice(desde)) {
       try { r = { ...(await responder(charla, { clave, ias: process.argv[2]?.includes("/") ? [process.argv[2]] : MODELOS })), de: content }; } catch (e) { if (intento > 3 || /Por hoy/.test(e.message)) throw e; await new Promise((x) => setTimeout(x, 15000)); }
     }
     charla.push({ role: "assistant", content: r.text });
-    console.log("\n» " + content + "\n" + r.text + "\n  [" + r.status + (r.whatsapp ? ", WhatsApp" : "") + "] " + r.models.map((id) => modelos.find((m) => m.id === id).name).join(", ") + " · " + r.ia + " " + (Date.now() - inicio) + " ms");
-    await new Promise((x) => setTimeout(x, 26000));
+    console.log("\n» " + content + "\n" + r.text + "\n  [" + r.status + (r.whatsapp ? ", WhatsApp" : "") + "] " + r.models.map((id) => modelos.find((m) => m.id === id).name).join(", ") + " · " + r.ia + " " + (Date.now() - inicio) + " ms" + (deClaude(clave) ? " " + JSON.stringify(r.uso) : ""));
+    await new Promise((x) => setTimeout(x, deClaude(clave) ? 500 : 26000));
   }
   const faltas = [...si.filter((x) => !x.test(r.text)).map((x) => "falta " + x), ...no.filter((x) => x.test(r.text)).map((x) => "sobra " + x)];
   if (faltas.length) { mal++; console.log("  REVISAR: " + faltas.join("; ")); }

@@ -99,7 +99,7 @@ Se actualizan Next.js y eslint-config-next de 16.3.4 a 16.3.6 para corregir GHSA
 
 ## Asistente con IA — 2026-12-26
 
-La página sigue siendo estática. El chat llama a un servicio pequeño en Cloudflare Workers (`asistente/`), que guarda la clave de Groq, limita el uso y arma las instrucciones con `data/catalog.ts`, `MARCA.txt` e `INFORMACION-EXTRA.txt`. Antes de responder revisa cifras, precios, nombres y condiciones comerciales; si algo no sale de la información, pide una corrección y, si insiste, responde con WhatsApp. Si un modelo de IA agota su cupo, contesta el siguiente.
+La página sigue siendo estática. El chat llama a un servicio pequeño en Cloudflare Workers (`asistente/`), que guarda la clave de la IA (Claude; la de Groq queda para volver atrás), limita el uso y arma las instrucciones con `data/catalog.ts`, `MARCA.txt` e `INFORMACION-EXTRA.txt`. Antes de responder revisa cifras, precios, nombres y condiciones comerciales; si algo no sale de la información, pide una corrección y, si insiste, responde con WhatsApp. Con Claude responde `claude-haiku-5-5`. Con Groq, si un modelo agota su cupo, contesta el siguiente.
 
 
 ## Parche necesario para publicar — 2026-12-26

@@ -5,6 +5,7 @@ import { createServer } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leerClave } from "./clave.mjs";
+import { deClaude } from "./src/responder.mjs";
 
 const aqui = fileURLToPath(new URL(".", import.meta.url)), raiz = fileURLToPath(new URL("..", import.meta.url)), out = join(raiz, "out");
 const pagina = "http://localhost:3190", servicio = "http://127.0.0.1:8791";
@@ -35,7 +36,7 @@ const web = createServer((req, res) => {
 web.on("error", (e) => { console.error(e.code === "EADDRINUSE" ? "La página ya está abierta en " + pagina : e.message); process.exit(1); });
 web.listen(3190, "localhost", () => {
   const p = spawn(process.execPath, ["node_modules/wrangler/bin/wrangler.js", "dev", "--ip", "127.0.0.1", "--port", "8791", "--show-interactive-dev-session=false", "--var", "ORIGENES:" + pagina, "--var", "POR_VISITANTE:90"],
-    { cwd: aqui, stdio: "inherit", env: { ...process.env, GROQ_KEY: clave, CLOUDFLARE_INCLUDE_PROCESS_ENV: "true", WRANGLER_SEND_METRICS: "false" } });
+    { cwd: aqui, stdio: "inherit", env: { ...process.env, [deClaude(clave) ? "CLAUDE_KEY" : "GROQ_KEY"]: clave, CLOUDFLARE_INCLUDE_PROCESS_ENV: "true", WRANGLER_SEND_METRICS: "false" } });
   p.on("exit", () => process.exit());
   console.log("\nLista en " + pagina + ". Deja esta ventana abierta mientras la uses.\n");
   if (process.argv.includes("--abrir")) setTimeout(() => spawn("cmd", ["/c", "start", "", pagina]), 5000);

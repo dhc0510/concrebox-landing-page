@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { leerClave } from "./clave.mjs";
+import { deClaude } from "./src/responder.mjs";
 
 const cwd = fileURLToPath(new URL(".", import.meta.url)), temporal = mkdtempSync(join(tmpdir(), "concrebox-")), salida = join(temporal, "salida.ndjson");
 const wrangler = (args, input) => spawnSync(process.execPath, ["node_modules/wrangler/bin/wrangler.js", ...args], {
@@ -26,7 +27,7 @@ try {
   const url = readFileSync(salida, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)).filter((e) => e.type === "deploy").flatMap((e) => e.targets ?? [])
     .map((t) => (t.startsWith("https://") ? t : "https://" + t).replace(/\/$/, "")).find((t) => /^https:\/\/[\w.-]+\.workers\.dev$/.test(t));
   exigir(url, "Se publicó, pero Cloudflare no devolvió la dirección. Vuelve a ejecutar el comando.");
-  exigir(wrangler(["secret", "put", "GROQ_KEY"], clave), "No se pudo guardar la clave. Vuelve a ejecutar el comando.");
+  exigir(wrangler(["secret", "put", deClaude(clave) ? "CLAUDE_KEY" : "GROQ_KEY"], clave), "No se pudo guardar la clave. Vuelve a ejecutar el comando.");
   cambiar("../data/asistente.ts", /const publicada = "[^"]*";/, `const publicada = "${url}";`);
   cambiar("../public/.htaccess", /connect-src 'self'[^;]*/, `connect-src 'self' ${url}`);
   console.log("\nListo: " + url + "\nLa página quedó conectada en esta carpeta. Falta subirla.");
