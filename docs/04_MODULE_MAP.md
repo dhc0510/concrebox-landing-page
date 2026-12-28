@@ -36,7 +36,7 @@ Contenido administrado automáticamente. No editar dentro de los marcadores.
 | SEO técnico | `scripts/seo-tools.mjs` | Validación de metadata, canonical, JSON-LD, links, robots, sitemap y assets | Export `out/`, código fuente, `public/` | npm scripts, CI |
 | Hook docs | `.githooks/pre-commit` | Validación antes del commit | npm docs hook | Git local si se activa |
 | Headers Hostinger | `public/.htaccess` | HTTPS, headers de navegador y listado de directorios | Apache/Hostinger | Producción estática |
-| Deploy | `.github/workflows/deploy-hostinger.yml` | Build y FTP a Hostinger | GitHub secrets | GitHub Actions |
+| Deploy | `.github/workflows/publicar.yml` | Pruebas, aprobación y comprobación de la página real | Servidor propio | GitHub Actions |
 
 ## Notas
 

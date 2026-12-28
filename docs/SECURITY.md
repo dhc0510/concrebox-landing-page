@@ -9,10 +9,10 @@ Este documento cubre el repositorio de la landing page publicada en `https://con
 ## Arquitectura de seguridad
 
 - Sitio estático generado por Next.js con `output: "export"`.
-- Producción servida por Hostinger Single Web Hosting desde `public_html`.
+- Producción servida por Caddy en un servidor propio.
 - No hay backend propio, base de datos, autenticación, sesiones, API, subida de archivos ni procesamiento de formularios dentro de este repositorio.
 - Los CTAs externos navegan a WhatsApp, Instagram, correo, teléfono y Google Maps.
-- Los secretos FTP viven en GitHub Actions Secrets y no deben versionarse.
+- La publicación no usa secretos: GitHub no tiene acceso al servidor.
 
 ## Matriz de aplicabilidad
 
@@ -59,7 +59,7 @@ Estado: implementado en código y verificado localmente por archivo. Pendiente: 
 
 - `.env` y `.env.*` están ignorados.
 - `.env.example` queda permitido para ejemplos seguros si se necesita en el futuro.
-- Los secrets FTP se consumen como `${{ secrets.* }}` en GitHub Actions.
+- GitHub Actions solo mueve la rama `publicar` con su permiso temporal.
 
 ### Dependencias
 
@@ -78,7 +78,7 @@ Estado: implementado en código y verificado localmente por archivo. Pendiente: 
 
 - Local: `npm run dev`, sin headers de Hostinger.
 - Build estático: `npm run build`, copia `public/.htaccess` a `out/`.
-- Producción: Hostinger debe servir `public_html` con Apache compatible con `.htaccess`.
+- Producción: los headers los define la configuración de Caddy del servidor; `.htaccess` solo aplica en Apache.
 
 ## Procedimiento de verificación
 

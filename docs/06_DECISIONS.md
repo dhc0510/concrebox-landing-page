@@ -101,3 +101,7 @@ También pidió aligerar el inicio en celular: se muestra un título corto, sin 
 ## Inicio elegido: del día a la noche — 2026-12-27
 
 El usuario comparó los dos inicios en su teléfono, eligió el del día a la noche y aprobó la página. Se borró el inicio por módulos y las páginas temporales; siguen en el historial de Git (`1a60b16`). La carpeta de trabajo vuelve a ser una sola, `Projectos/concrebox-web`. Publicar queda aparte.
+
+## Publicación automática desde main — 2026-12-28
+
+El usuario pidió que unir un cambio en `main` lo publique sin una segunda subida. Reemplaza el envío por FTP a Hostinger, que ya no servía la página. El servidor busca lo aprobado en vez de recibir conexiones de GitHub, para no guardar llaves del servidor en GitHub.

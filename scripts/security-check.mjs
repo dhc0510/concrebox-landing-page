@@ -168,8 +168,8 @@ function checkPlainHttp(files) {
 
 function checkWorkflow() {
   const failures = [];
-  const workflow = exists(".github/workflows/deploy-hostinger.yml")
-    ? read(".github/workflows/deploy-hostinger.yml")
+  const workflow = exists(".github/workflows/publicar.yml")
+    ? read(".github/workflows/publicar.yml")
     : "";
   add(failures, workflow.includes("npm run docs:check"), "CI debe ejecutar npm run docs:check.");
   add(failures, workflow.includes("npm run security:check"), "CI debe ejecutar npm run security:check.");

@@ -8,7 +8,7 @@ Landing page premium para CONCREBOX PTY, empresa de construcción modular en Pan
 
 ## Estado general
 
-Producción activa en [https://concreboxpty.com/](https://concreboxpty.com/) con despliegue automático desde GitHub Actions hacia Hostinger.
+Producción activa en [https://concreboxpty.com/](https://concreboxpty.com/) con publicación automática al unir en `main` (ver Despliegue en el README).
 
 ## Documentos disponibles
 

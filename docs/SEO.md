@@ -75,7 +75,7 @@ npm run seo:sitemap
 
 ## CI
 
-El workflow `.github/workflows/deploy-hostinger.yml` ejecuta `npm run seo:check` después de `npm run build` y antes del deploy FTP.
+El workflow `.github/workflows/publicar.yml` ejecuta `npm run seo:check` después de `npm run build` y antes de aprobar la versión. El servidor compara además la versión nueva con la que está en línea y frena la que pierda páginas, direcciones del sitemap o la canónica.
 
 ## Medición de build
 

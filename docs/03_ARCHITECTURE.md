@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Aplicación frontend en Next.js con App Router, React, TypeScript, Tailwind CSS, CSS personalizado, Framer Motion y Lucide Icons. Se exporta como sitio estático y se aloja en Hostinger.
+Aplicación frontend en Next.js con App Router, React, TypeScript, Tailwind CSS, CSS personalizado, Framer Motion y Lucide Icons. Se exporta como sitio estático y se aloja en un servidor propio con Caddy.
 
 ## Componentes y responsabilidades
 
@@ -16,7 +16,7 @@ Aplicación frontend en Next.js con App Router, React, TypeScript, Tailwind CSS,
 - `components/Reveal.tsx`: animaciones de aparición.
 - `data/catalog.ts`: datos editables de modelos.
 - `public/`: imágenes, favicon, robots y sitemap.
-- `public/.htaccess`: redirección HTTPS y headers de seguridad para Hostinger/Apache.
+- `public/.htaccess`: redirección HTTPS y headers para Apache. En producción los headers los pone Caddy.
 - `scripts/security-check.mjs`: validaciones deterministas de seguridad estática.
 - `scripts/seo-tools.mjs`: validaciones deterministas de SEO técnico, links, sitemap y assets.
 
@@ -40,13 +40,13 @@ No aplica en el alcance actual.
 - WhatsApp mediante enlaces `wa.me`.
 - Instagram y correo mediante enlaces externos.
 - GitHub Actions para build/deploy.
-- Hostinger FTP para publicación.
+- Servidor propio con Caddy para publicación.
 
 ## Infraestructura y despliegue
 
 - `next.config.ts` usa `output: "export"` e imágenes sin optimización remota para generar sitio estático.
-- `.github/workflows/deploy-hostinger.yml` ejecuta `npm ci`, validación documental, validación de seguridad, audit de dependencias de producción, build, validación SEO del output y deploy FTP.
-- Producción se sirve desde `/domains/concreboxpty.com/public_html/` en Hostinger.
+- `.github/workflows/publicar.yml` ejecuta `npm ci`, validación documental, validación de seguridad, audit de dependencias de producción, build, validación SEO del output. Después aprueba la versión en la rama `publicar` y comprueba la página real.
+- El servidor propio busca la rama `publicar`, construye la versión, la pone en línea y vuelve a la anterior si falla.
 
 ## SEO y rendimiento
 
@@ -59,7 +59,7 @@ No aplica en el alcance actual.
 
 ## Seguridad
 
-- No se versionan secretos FTP; se usan GitHub Actions secrets.
+- La publicación no usa secretos de GitHub.
 - No hay archivos `.env` requeridos para la versión actual.
 - Links externos deben usar prácticas seguras cuando abran nueva pestaña.
 - `.gitignore` ignora `.env` y `.env.*`.

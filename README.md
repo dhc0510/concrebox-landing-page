@@ -72,7 +72,7 @@ Cada modelo puede abrirse en un modal responsive que ofrece:
 - [Framer Motion](https://motion.dev/)
 - [Lucide Icons](https://lucide.dev/)
 - GitHub Actions para despliegue automático
-- Hostinger Single Web Hosting como alojamiento de producción
+- Servidor propio con Caddy como alojamiento de producción
 
 ## Instalación local
 
@@ -201,39 +201,21 @@ El proyecto está desplegado en:
 
 [https://concreboxpty.com/](https://concreboxpty.com/)
 
-El deploy se ejecuta automáticamente desde GitHub Actions cada vez que se hace push a la rama `main`.
-
-Flujo de publicación:
+Unir un cambio en `main` lo publica. Subirlo a otra rama no publica nada.
 
 ```text
 GitHub main
-→ GitHub Actions
-→ npm ci
-→ validaciones docs/security
-→ npm run build
-→ npm run seo:check
-→ carpeta out/
-→ Hostinger public_html
+→ GitHub Actions: docs, seguridad, dependencias, build y SEO
+→ rama publicar (la mueve GitHub Actions; no se toca a mano)
+→ el servidor de NovaSoftware construye esa versión, compara el SEO y la pone en línea
+→ comprobación de https://concreboxpty.com/version.txt
 ```
 
-El proyecto usa `output: "export"` en `next.config.ts`, por lo que Next.js genera archivos estáticos listos para alojamiento compartido.
+Si falla una prueba no se publica, y si falla la página ya publicada vuelve sola la versión anterior. No se usan secretos de GitHub. Un cambio que quite una página, cambie la dirección canónica o agregue `noindex` a la portada se frena.
 
-### Secrets requeridos en GitHub Actions
+El asistente (`asistente/`) se publica aparte. Los cambios que solo tocan `asistente/` o documentación no publican la página, y un commit con `[skip ci]` sale junto con el siguiente.
 
-El workflow `.github/workflows/deploy-hostinger.yml` usa estos secrets:
-
-```text
-HOSTINGER_FTP_SERVER
-HOSTINGER_FTP_USERNAME
-HOSTINGER_FTP_PASSWORD
-HOSTINGER_FTP_DIR
-```
-
-Directorio de producción en Hostinger:
-
-```text
-/domains/concreboxpty.com/public_html/
-```
+El proyecto usa `output: "export"` en `next.config.ts`, por lo que Next.js genera archivos estáticos.
 
 No se requieren variables de entorno para ejecutar la versión actual.
 

@@ -13,7 +13,7 @@ Estado vigente del proyecto. Mantener breve y orientado a lo que funciona hoy.
 - Imágenes principales de la landing optimizadas en JPG para reducir peso sin cambiar la dirección visual.
 - Base de seguridad para sitio estático: headers en `.htaccess`, checks `security:*`, audit de dependencias de producción y documentación en `docs/SECURITY.md`.
 - Auditoría completa de dependencias sin vulnerabilidades moderadas/altas tras override de `minimatch`.
-- Deploy automático a Hostinger desde GitHub Actions cuando se hace push a `main`.
+- Publicación automática al unir en `main`: GitHub prueba y el servidor propio publica, comprueba y vuelve atrás si falla.
 - Sistema de documentación continua en `docs/` con `AGENTS.md`, scripts `docs:*`, hook versionado y validación en CI.
 
 ## En desarrollo
@@ -32,8 +32,7 @@ Estado vigente del proyecto. Mantener breve y orientado a lo que funciona hoy.
 
 - Las plataformas sociales pueden cachear Open Graph; un preview viejo no siempre indica metadata incorrecta.
 - Hay assets pesados no referenciados en `public/images/`; no afectan la carga principal, pero aumentan el tamaño potencial de deploy si se sube todo `public/`.
-- Hostinger depende de secrets FTP en GitHub Actions; no deben documentarse valores sensibles.
-- `npm run start` no representa el modo de producción real en Hostinger Single, porque producción sirve archivos estáticos de `out/`.
+- `npm run start` no representa el modo de producción real porque producción sirve archivos estáticos de `out/`.
 - Los headers están configurados en `.htaccess`, pero su presencia en producción debe verificarse con autorización para consultar el dominio.
 
 ## Próximos pasos priorizados
@@ -87,7 +86,7 @@ Chat del catálogo y de la marca, publicado con autorización del usuario. `data
 
 ## Experiencia interactiva — 2026-12-27
 
-Aprobada por el usuario el 2026-12-27 y guardada en `main` con `[skip ci]`. Sin publicar: el próximo push normal a `main` la publica en Hostinger.
+Aprobada por el usuario el 2026-12-27 y guardada en `main` con `[skip ci]`. Publicada el 2026-12-27 en el servidor propio.
 
 - «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala con una o varias casas (hasta 20) que se mueven, giran, ordenan y quitan sin encimarse. WhatsApp recibe la lista completa y las medidas.
 - Catálogo corto: 4 modelos en teléfono y 6 desde tableta, con botón para ver el resto. La foto de la tarjeta crece hasta la ficha.
