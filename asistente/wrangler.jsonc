@@ -10,7 +10,7 @@
   "observability": { "enabled": false },
   "vars": {
     "ORIGENES": "https://concreboxpty.com,https://www.concreboxpty.com",
-    // Preguntas por día: por visitante y en total. La cuenta gratuita de Groq permite 100 al día, compartidas entre todas sus claves.
+    // Preguntas por día: por visitante y en total. Cada una gasta crédito de la cuenta de Claude; con la clave de Groq, su cuenta gratuita permite 100 al día.
     "POR_VISITANTE": "20",
     "POR_DIA": "90"
   },

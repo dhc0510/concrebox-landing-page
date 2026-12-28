@@ -36,6 +36,9 @@ test("detecta cifras inventadas y precios cruzados", () => {
   assert.ok(falla("La Casa Tokio cuesta B/. 95,000.00."));
   assert.ok(falla("La Casa Tokio cuesta B/. 48,365.50."));
   assert.ok(falla("Mide 23.5 m²."));
+  for (const dicho of ["Tengo 60 mil dólares", "hasta 60k", "60mil"]) assert.equal(falla("Hasta 60,000 tienes la Casa Bangkok.", dicho), "");
+  assert.ok(falla("Hasta 70,000 tienes la Casa Bangkok.", "Tengo 60 mil dólares"));
+  assert.ok(falla("Cuesta 60,000.00.", "de 60 metros"));
 });
 test("corrige nombres mal escritos sin tocar lo demás", () => {
   assert.equal(nombresBien("El Modelo Térrava y la Casa Dubai. La Casa New York y la Casa Bali.", modelos), "El Modelo Térraba y la Casa Dubái. La Casa New York y la Casa Bali.");
@@ -51,6 +54,25 @@ test("corrige una vez y, si insiste, no da el dato", async () => {
   assert.deepEqual([bien.text, bien.models], ["La Casa Tokio cuesta B/. 95,641.50.", [22]]);
   const mal = await responder(yo, { clave: "x", pedir: groq({ answer: "B/. 1,234.00" }, { answer: "B/. 1,234.00" }) });
   assert.deepEqual([mal.status, mal.whatsapp], ["unknown", true]);
+});
+const CLAVE = "sk-ant-prueba", hola = [{ role: "user", content: "hola" }];
+const claude = (datos, stop_reason = "end_turn") => Response.json({ content: [{ type: "thinking", thinking: "" }, { type: "text", text: JSON.stringify({ status: "answered", models: [], whatsapp: false, ...datos }) }], stop_reason, usage: {} });
+test("con clave de Claude solo se llama a Claude, sin opciones que ya no acepta", async () => {
+  const pedidos = [], responder = crear({ modelos, marca, extra });
+  const r = await responder(hola, { clave: CLAVE, pedir: async (url, o) => { pedidos.push([url, o]); return claude({ answer: "Hola." }); } });
+  assert.equal(r.text, "Hola."); assert.equal(pedidos.length, 1);
+  const [url, { headers, body }] = pedidos[0], enviado = JSON.parse(body);
+  assert.equal(url, "https://api.anthropic.com/v1/messages"); assert.equal(headers["X-Api-Key"], CLAVE); assert.ok(!body.includes(CLAVE));
+  assert.equal(enviado.model, "claude-haiku-5-5"); assert.ok(!("temperature" in enviado)); assert.deepEqual(enviado.messages, hola);
+});
+test("Claude: rechazo, respuesta cortada, sin saldo y corrección", async () => {
+  const responder = crear({ modelos, marca, extra }), con = (...r) => responder(hola, { clave: CLAVE, pedir: async () => r.shift() });
+  assert.equal((await con(claude({}, "refusal"))).status, "off_topic");
+  assert.equal((await con(claude({ answer: "Ho" }, "max_tokens"), claude({ answer: "Hola." }))).text, "Hola.");
+  await assert.rejects(con(claude({ answer: "Ho" }, "max_tokens"), claude({ answer: "Ho" }, "max_tokens")), { estado: 503 });
+  await assert.rejects(con(new Response("", { status: 400 })), { estado: 503 });
+  await assert.rejects(con(new Response("", { status: 429, headers: { "Retry-After": "900" } })), { estado: 429 });
+  assert.equal((await con(claude({ answer: "Tokio cuesta B/. 1,234.00" }), claude({ answer: "La Casa Tokio cuesta B/. 95,641.50." }))).text, "La Casa Tokio cuesta B/. 95,641.50.");
 });
 test("límite de Groq y conversación", async () => {
   const responder = crear({ modelos, marca, extra });

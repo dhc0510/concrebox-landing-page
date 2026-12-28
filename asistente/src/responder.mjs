@@ -2,6 +2,9 @@ import { condicionSinDato, formato, informacion, nombrados, nombresBien, problem
 
 /** En orden. El cupo de Groq se cuenta por modelo: si uno se agota o está ocupado, responde el siguiente con las mismas reglas y la misma revisión. */
 export const MODELOS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+/** Con una clave de Claude. El más económico: responde con la información que se le da. */
+export const CLAUDE = "claude-haiku-5-5";
+export const deClaude = (clave) => clave.startsWith("sk-ant-");
 const LARGO = 400, TURNOS = 7;
 export class Rechazo extends Error {
   constructor(estado, mensaje) { super(mensaje); this.estado = estado; }
@@ -28,7 +31,40 @@ export function crear({ modelos, marca, extra }) {
   const sistema = reglas + informacion(modelos, marca, extra), empresa = marca + "\n" + extra.replace(/^\s*#.*$/gm, "");
   const revisar = (texto, dicho) => problema(texto, dicho, sistema, modelos) || condicionSinDato(texto, empresa);
 
-  async function preguntar(mensajes, clave, api, pedir, ias) {
+  /** Claude razona antes de escribir y eso cuenta en el límite: por eso es más amplio que la respuesta. */
+  async function preguntarClaude(mensajes, clave, api, pedir) {
+    for (let intento = 0; ; intento++) {
+      let r;
+      try {
+        r = await pedir(api + "/v1/messages", {
+          method: "POST", signal: AbortSignal.timeout(25000),
+          headers: { "Content-Type": "application/json", "X-Api-Key": clave, "anthropic-version": "2023-06-01" },
+          body: JSON.stringify({
+            model: CLAUDE, max_tokens: 4000, output_config: { effort: "low", format: { type: "json_schema", schema: formato } },
+            // Siempre igual y al inicio: guardado un momento, repetirlo cuesta mucho menos.
+            system: [{ type: "text", text: sistema, cache_control: { type: "ephemeral" } }], messages: mensajes,
+          }),
+        });
+      } catch { throw new Rechazo(503, "El asistente no respondió."); }
+      if (r.ok) {
+        const { content, stop_reason, usage } = await r.json();
+        // Un rechazo no es una falla: la pregunta no tiene que ver con las casas.
+        if (stop_reason === "refusal") return { status: "off_topic", answer: "Solo puedo ayudarte con CONCREBOX y sus casas.", models: [], whatsapp: false, uso: usage, ia: CLAUDE };
+        try {
+          if (stop_reason !== "end_turn") throw new Error(stop_reason);
+          return { ...JSON.parse(content.findLast((b) => b.type === "text").text), uso: usage, ia: CLAUDE };
+        } catch { if (intento) throw new Rechazo(503, "El asistente no respondió."); continue; }
+      }
+      const espera = Number(r.headers.get("Retry-After")) || 0;
+      if (!intento && ((r.status === 429 && espera <= 10) || r.status >= 500)) { await esperar(r.status === 429 ? espera + 0.5 : 0.5); continue; }
+      // Solo el número: el detalle podría repetir la pregunta.
+      console.error("Claude respondió", r.status);
+      if (r.status === 429) throw new Rechazo(429, "Hay varias consultas a la vez. Intenta de nuevo en un minuto.");
+      throw new Rechazo(503, "El asistente no está disponible.");
+    }
+  }
+
+  async function preguntarGroq(mensajes, clave, api, pedir, ias) {
     for (let intento = 0, turno = 0; ; intento++) {
       let r;
       try {
@@ -56,7 +92,8 @@ export function crear({ modelos, marca, extra }) {
     }
   }
 
-  return async function responder(mensajes, { clave, api = "https://api.groq.com/openai", pedir = fetch, ias = MODELOS }) {
+  return async function responder(mensajes, { clave, api = deClaude(clave) ? "https://api.anthropic.com" : "https://api.groq.com/openai", pedir = fetch, ias = MODELOS }) {
+    const preguntar = deClaude(clave) ? preguntarClaude : preguntarGroq;
     const dicho = mensajes.filter((m) => m.role === "user").map((m) => m.content).join("\n");
     let r = await preguntar(mensajes, clave, api, pedir, ias);
     r.answer = nombresBien(r.answer, modelos).replace(/ ?\(c[oó]digos? [\d, y]+\)/gi, "");

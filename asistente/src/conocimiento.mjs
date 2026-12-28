@@ -98,12 +98,15 @@ export function condicionSinDato(respuesta, conocido) {
   return "";
 }
 
+/** «60 mil» y «60k», como los escribe la gente → 60000 */
+const miles = (texto) => [...texto.matchAll(/(\d+(?:[.,]\d+)*)\s*(?:mil|k)\b/gi)].map((m) => numero(m[1]) * 1000);
+
 /**
  * Devuelve qué está mal en una respuesta, o "" si pasa. Una cifra que no salga de la información, o un precio sin
  * su modelo, es un dato inventado o cruzado: no llega al visitante.
  */
 export function problema(respuesta, dicho, conocido, modelos) {
-  const validas = new Set([...cifras(conocido), ...cifras(dicho)]), menciona = new Set(nombrados(respuesta, modelos));
+  const validas = new Set([...cifras(conocido), ...cifras(dicho), ...miles(dicho)]), menciona = new Set(nombrados(respuesta, modelos));
   for (const n of cifras(respuesta)) {
     if ((n >= 1000 || !Number.isInteger(n)) && !validas.has(n)) return `La cifra ${n} no está en la información.`;
     const duenos = modelos.filter((m) => precio(m) === n);
