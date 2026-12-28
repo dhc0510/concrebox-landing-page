@@ -112,7 +112,7 @@ Se actualizan Next.js y eslint-config-next de 16.3.4 a 16.3.6 para corregir GHSA
 ## Asistente con IA — 2026-12-26
 
 - La clave se guarda cifrada con la sesión de Windows, fuera del repositorio, y como secreto en Cloudflare. No llega al navegador.
-- El servicio acepta solo los orígenes de la página, 10 preguntas por minuto y un tope diario por visitante y total. No guarda preguntas; la dirección del visitante se usa resumida para contar.
+- El servicio acepta solo los orígenes de la página, 30 preguntas por minuto y un tope diario por visitante y total. No guarda preguntas; la dirección del visitante se usa resumida para contar.
 - El navegador envía solo texto; no elige modelo ni instrucciones. La respuesta se pinta como texto, sin HTML.
 - `npm run publicar` agrega la dirección del servicio a `connect-src` en `public/.htaccess`.
 

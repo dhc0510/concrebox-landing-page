@@ -11,10 +11,10 @@
   "vars": {
     "ORIGENES": "https://concreboxpty.com,https://www.concreboxpty.com",
     // Preguntas por día: por visitante y en total. Cada una gasta crédito de la cuenta de Claude; con la clave de Groq, su cuenta gratuita permite 100 al día.
-    "POR_VISITANTE": "20",
-    "POR_DIA": "90"
+    "POR_VISITANTE": "200",
+    "POR_DIA": "1500"
   },
   "durable_objects": { "bindings": [{ "name": "CONTADOR", "class_name": "Contador" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Contador"] }],
-  "ratelimits": [{ "name": "POR_MINUTO", "namespace_id": "2301", "simple": { "limit": 10, "period": 60 } }]
+  "ratelimits": [{ "name": "POR_MINUTO", "namespace_id": "2301", "simple": { "limit": 30, "period": 60 } }]
 }
