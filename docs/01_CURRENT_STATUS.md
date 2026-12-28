@@ -87,7 +87,7 @@ Chat del catálogo y de la marca, publicado con autorización del usuario. `data
 
 ## Experiencia interactiva — 2026-12-27
 
-Aprobada por el usuario el 2026-12-27, en la rama `feat/experiencia-interactiva`. Sin publicar:
+Aprobada por el usuario el 2026-12-27 y guardada en `main` con `[skip ci]`. Sin publicar: el próximo push normal a `main` la publica en Hostinger.
 
 - «Pruébala en tu terreno»: medidas del terreno, modelos que caben y plano a escala con una o varias casas (hasta 20) que se mueven, giran, ordenan y quitan sin encimarse. WhatsApp recibe la lista completa y las medidas.
 - Catálogo corto: 4 modelos en teléfono y 6 desde tableta, con botón para ver el resto. La foto de la tarjeta crece hasta la ficha.
