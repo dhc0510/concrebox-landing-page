@@ -1,4 +1,4 @@
-import { condicionSinDato, formato, informacion, listaPorDormitorios, nombrados, nombresBien, problema, reglas } from "./conocimiento.mjs";
+import { condicionSinDato, formato, informacion, listaPorDormitorios, malContadas, nombrados, nombresBien, problema, reglas } from "./conocimiento.mjs";
 
 /** En orden. El cupo de Groq se cuenta por modelo: si uno se agota o está ocupado, responde el siguiente con las mismas reglas y la misma revisión. */
 export const MODELOS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
@@ -97,14 +97,14 @@ export function crear({ modelos, marca, extra }) {
     const dicho = mensajes.filter((m) => m.role === "user").map((m) => m.content).join("\n");
     let r = await preguntar(mensajes, clave, api, pedir, ias);
     r.answer = nombresBien(r.answer, modelos).replace(/ ?\(c[oó]digos? [\d, y]+\)/gi, "");
-    let falla = revisar(r.answer, dicho);
+    let falla = revisar(r.answer, dicho) || malContadas(r.answer, dicho, modelos);
     if (falla) {
       r = await preguntar([...mensajes, { role: "assistant", content: r.answer }, { role: "user", content: `Corrige solo eso en tu respuesta anterior, sin mencionar la corrección. Sigue contestando mi pregunta, en su mismo idioma: «${mensajes.at(-1).content}». ${falla}` }], clave, api, pedir, ias);
       r.answer = nombresBien(r.answer, modelos).replace(/ ?\(c[oó]digos? [\d, y]+\)/gi, "");
       falla = revisar(r.answer, dicho);
     }
     if (falla || !r.answer.trim()) return { text: "Prefiero no darte un dato equivocado. El equipo de CONCREBOX te lo confirma por WhatsApp.", models: [], whatsapp: true, status: "unknown" };
-    r.answer = listaPorDormitorios(r.answer, dicho, modelos) || r.answer;
+    if (r.status !== "unknown") r.answer = listaPorDormitorios(r.answer, mensajes.at(-1).content, dicho, modelos) || r.answer;
     // Las fichas salen del catálogo: primero las que eligió y luego las que nombró.
     const elegidos = r.models.map((id) => modelos.find((m) => m.id === id)).filter(Boolean);
     const models = r.status === "off_topic" ? [] : [...new Set([...elegidos, ...nombrados(r.answer, modelos)])].slice(0, 8).map((m) => m.id);

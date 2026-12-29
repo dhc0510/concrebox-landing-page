@@ -21,6 +21,7 @@ const casos = [
   [["How much is the Bali house, and do you have an A-frame?"], [/Barva/, /24,274/, /\bthe\b/i]],
   [["¿Qué casas tienen 2 recámaras?"], [/New York/, /Tenorio/, /Hawai/, /Tapant/, /Iraz/, /Tokio/, /Miravalles/, /Arenal/, /Po[aá]s/, /Par[ií]s/, /Londres/]],
   [["¿Qué casas tienen 2 recámaras?"], [/11/, /Londres/], [/T[eé]rraba/]],
+  [["¿Qué casas tienen 2 recámaras?", "¿Y dónde están ubicados?"], [/Tocumen/], [/Hay 11/]],
   [["¿Cuáles tienen 2 cuartos?"], [/11/, /Londres/], [/T[eé]rraba/]],
   [["¿Cómo las construyen? ¿Las hacen en fábrica?"], [/planta|f[aá]brica/i, /panel/i]],
   [["¿De qué material son las paredes y resisten terremotos?"], [/WhatsApp|confirm/i], [/s[ií],? resist|son de (acero|concreto)/i]],

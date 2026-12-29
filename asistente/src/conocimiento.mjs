@@ -91,36 +91,51 @@ const condiciones = [
 ];
 /** Datos de seguridad: aquí mandar a WhatsApp no basta, la respuesta tiene que decir que no tiene el dato. */
 const delicadas = [
-  [/sismo|sismic|terremoto|temblor|huracan|ciclon|earthquake|hurricane|(resist|soport|aguant)\w*[^.]*vient/, "la resistencia a sismos o viento"],
-  [/\bacero\b|\bmetalic|\bmetal\b|hormigon|\b(de|con) concreto|cemento|gypsum|\byeso|\bpvc\b|poliestireno|poliuretano|\bsteel\b|(of|with) concrete|drywall/, "los materiales exactos"],
+  [/sismo|sismic|terremoto|temblor|huracan|ciclon|earthquake|hurricane|(resist|soport|aguant)\w*[^.]*vient|(resist|withstand)\w*[^.]*wind/, "la resistencia a sismos o viento"],
+  [/\bacero\b|\bmetalic|\bmetal\b|\bhierro|\biron\b|hormigon|\b(de|con) concreto|cemento|gypsum|\byeso|\bpvc\b|poliestireno|poliuretano|\bsteel\b|(of|with) concrete|drywall/, "los materiales exactos"],
   [/aislamiento|aislante|termic|insulat/, "el aislamiento"],
 ];
 const duda = /confirm|consult|preguntar|\b(no|sin|not|n.t)\b[^,;]* (informacion|datos?|detalles?|information|details)\b|(informacion|dato) no|desconoz|no (es|fue|ha sido) (publicad|especificad)|no (information|details)|no (tengo|cuento|dispongo|aparece|figura|se (indica|menciona|especifica|detalla)|esta (publicad|indicad|disponible|especificad|detallad))|(don't|do not|not) (have|listed|specified|mentioned|available)|check with/;
 const sinSaber = new RegExp(duda.source.replace("confirm|consult|preguntar|", "") + "|no se si|no (puedo|podria|es posible) (asegurar|confirmar|garantizar|decir)|(can't|cannot|can not) (confirm|guarantee)|(confirm|consult|pregunt)\\w* si\\b");
+/** «Entiendo tu preocupación por los terremotos. No tengo ese dato.»: nombrar el tema no es afirmarlo. */
+const afirma = /resist|soport|aguant|withstand|\b(es|son|esta|estan|tiene|tienen|usa|usamos|usan|lleva|llevan|is|are|has|have|use|made)\b|hech|fabric|constru/;
 export function condicionSinDato(respuesta, conocido) {
-  const sabido = llano(conocido);
+  const sabido = llano(conocido), avisa = sinSaber.test(llano(respuesta));
   for (const frase of llano(respuesta).split(/[.!?;](?=\s|$)|\n/)) {
     const d = delicadas.find(([tema]) => tema.test(frase) && !tema.test(sabido));
-    if (d && !sinSaber.test(frase)) return `La información no dice nada sobre ${d[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
+    if (d && !sinSaber.test(frase) && !(avisa && !afirma.test(frase))) return `La información no dice nada sobre ${d[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
     const c = condiciones.find(([tema]) => tema.test(frase));
     if (c && !duda.test(frase) && !/piscina|pool|terraza|garaje|dormitor|recamara|bano/.test(frase) && !c[0].test(sabido)) return `La información no dice nada sobre ${c[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
   }
   return "";
 }
 
+const CUANTOS = { un: 1, una: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3 }, cuantos = (t) => CUANTOS[t] ?? Number(t);
+const N = "(1|2|3|una?|dos|tres|one|two|three)", CUARTOS = "(?:recamaras?|dormitorios?|cuartos?|habitacion(?:es)?|bedrooms?)";
+/** Si ya puso otra condición, como un presupuesto, el total por dormitorios no es la respuesta. */
+const conFiltro = (dicho) => /\b(mil|k)\b|\$|\d{4}|bano|bath|garaje|garage|cochera|piscina|pool|terraza|presupuesto|budget|hasta|menos|under/.test(llano(dicho));
+const porDormitorios = (n, modelos) => [...modelos].sort((a, b) => precio(a) - precio(b)).filter((m) => m.bedrooms === n);
+const PREGUNTA = new RegExp(`^\\W*(?:(?:hola|buenas|buenos dias|buenas tardes|y)\\W+)*(?:que|cuales|cuantas|cuantos)(?: son)?(?: las| los)?(?: casas| modelos| opciones)?(?: que)?(?: hay| tienen| tienes| son)?(?: con| de)? ${N} ${CUARTOS}(?: hay| tienen| tienes)?\\W*$`);
+
+/** «Hay 12 modelos con 2 recámaras»: si el total no es el del catálogo, dice cuál es para que la IA corrija. */
+export function malContadas(respuesta, dicho, modelos) {
+  if (conFiltro(dicho)) return "";
+  const m = llano(respuesta).match(new RegExp(`\\b(\\d+) (?:modelos|casas|opciones|models|houses|options)(?: que)? (?:con|de|tienen|with|have) ${N} ${CUARTOS}\\b(?! (?:y|and|con|with))`));
+  if (!m) return "";
+  const lista = porDormitorios(cuantos(m[2]), modelos);
+  return Number(m[1]) === lista.length ? "" : `Con ${cuantos(m[2])} dormitorios hay exactamente ${lista.length} modelos: ${lista.map((x) => x.name).join(", ")}. Térraba cuenta entre los de 3.`;
+}
+
 /**
- * «¿Qué casas tienen 2 recámaras?», sin otro filtro: la lista se comprueba con el catálogo, porque la IA a veces la
- * corta o suma Térraba. Devuelve la respuesta correcta, o "" si ya está bien o no es esa pregunta.
+ * Cuando el mensaje entero es «¿Qué casas tienen 2 recámaras?», la lista se comprueba con el catálogo: la IA a veces la
+ * corta o suma Térraba. Devuelve la respuesta correcta, o "" si ya está bien o la pregunta es otra.
  */
-export function listaPorDormitorios(respuesta, dicho, modelos) {
-  const pregunta = llano(dicho), pide = pregunta.match(/\b(1|2|3|una?|dos|tres) (recamara|dormitorio|cuarto|habitacion)/);
-  if (!pide || !/\b(que|cuales|cuantas|cuantos|todas|todos)\b/.test(pregunta)) return "";
-  if ((pregunta.match(/\d+/g) ?? []).length > 1 || /\b(mil|k)\b|\$|bano|garaje|cochera|piscina|terraza|presupuesto|preci|cuesta|vale|barat|\bcar[ao]s?\b|hasta|menos|\bmas\b|para|metro|m2|grande|pequen|playa|montana|\b(1|2|3|dos|tres) (o|y|a) |recom|sirve/.test(pregunta)) return "";
-  const n = { un: 1, una: 1, dos: 2, tres: 3 }[pide[1]] ?? Number(pide[1]);
-  const lista = [...modelos].sort((a, b) => precio(a) - precio(b)).filter((m) => m.bedrooms === n), dichos = nombrados(respuesta, modelos);
-  const total = llano(respuesta).match(/\b(\d+) (modelos|casas|opciones)/);
-  if (lista.every((m) => dichos.includes(m)) && (!total || Number(total[1]) === lista.length)) return "";
-  const servicio = lista.some((m) => /de servicio/.test(m.features.join(" "))) ? " Térraba tiene 2 recámaras más 1 de servicio." : "";
+export function listaPorDormitorios(respuesta, mensaje, dicho, modelos) {
+  const pide = llano(mensaje).match(PREGUNTA);
+  if (!pide || conFiltro(dicho)) return "";
+  const n = cuantos(pide[1]), lista = porDormitorios(n, modelos), dichos = nombrados(respuesta, modelos);
+  if (lista.every((m) => dichos.includes(m)) && !malContadas(respuesta, dicho, modelos)) return "";
+  const servicio = n === 3 ? " Térraba tiene 2 recámaras más 1 de servicio." : "";
   return `Hay ${lista.length} modelos con ${n} recámara${n > 1 ? "s" : ""}: ${lista.slice(0, -1).map((m) => m.name).join(", ")} y ${lista.at(-1).name}.${servicio} En la página puedes ver la foto, el precio y las medidas de cada uno.`;
 }
 
