@@ -26,7 +26,7 @@ ${orden.map((m) => `${m.id} | ${m.name} | ${m.eyebrow} | ${m.price ?? "se cotiza
 Todas las listas van del más barato al más caro.
 Más barato: ${orden[0].name}. Más caro: ${orden.at(-1).name}.
 Menor área: ${porArea[0].name}. Mayor área: ${porArea.at(-1).name}, según el área principal publicada, sin sumar terraza ni garaje.
-${[...Map.groupBy(orden, (m) => m.bedrooms)].map(([n, lista]) => `Con ${n} dormitorio${n > 1 ? "s" : ""}, sin importar los baños, hay ${lista.length}: ${nombres(lista)}.`).join("\n")}
+${[...Map.groupBy(orden, (m) => m.bedrooms)].map(([n, lista]) => `Con ${n} dormitorio${n > 1 ? "s" : ""}, sin importar los baños, hay ${lista.length}: ${nombres(lista)}.${lista.some((m) => /de servicio/.test(m.features.join(" "))) ? " Térraba cuenta aquí con su recámara de servicio." : ""}`).join("\n")}
 ${[...grupos].map(([g, lista]) => `Con ${g}: ${nombres(lista)}.`).join("\n")}
 Con piscina: ${nombres(con(/piscina de/i))}. Con piscina dibujada pero no incluida en el precio: ${nombres(con(/piscina no incluida/i))}.
 Con garaje o cochera: ${nombres(con(/garaje|cochera/i))}.
@@ -88,13 +88,20 @@ const condiciones = [
   [/descuento|promocion|discount/, "descuentos"],
   [/abono|anticipo|deposito|deposit\b/, "el abono"],
   [/horario|abren|opening hours/, "el horario"],
-  [/sismo|sismic|terremoto|temblor|huracan|earthquake|hurricane/, "la resistencia a sismos o viento"],
-  [/\bacero\b|hormigon|(de|en|con) concreto|fibrocemento|poliestireno|\bsteel\b|\bconcrete\b/, "los materiales exactos"],
+];
+/** Datos de seguridad: aquí mandar a WhatsApp no basta, la respuesta tiene que decir que no tiene el dato. */
+const delicadas = [
+  [/sismo|sismic|terremoto|temblor|huracan|ciclon|earthquake|hurricane|(resist|soport|aguant)\w*[^.]*vient/, "la resistencia a sismos o viento"],
+  [/\bacero\b|\bmetalic|\bmetal\b|hormigon|\b(de|con) concreto|cemento|gypsum|\byeso|\bpvc\b|poliestireno|poliuretano|\bsteel\b|(of|with) concrete|drywall/, "los materiales exactos"],
+  [/aislamiento|aislante|termic|insulat/, "el aislamiento"],
 ];
 const duda = /confirm|consult|preguntar|\b(no|sin|not|n.t)\b[^,;]* (informacion|datos?|detalles?|information|details)\b|(informacion|dato) no|desconoz|no (es|fue|ha sido) (publicad|especificad)|no (information|details)|no (tengo|cuento|dispongo|aparece|figura|se (indica|menciona|especifica|detalla)|esta (publicad|indicad|disponible|especificad|detallad))|(don't|do not|not) (have|listed|specified|mentioned|available)|check with/;
+const sinSaber = new RegExp(duda.source.replace("confirm|consult|preguntar|", "") + "|no se si|no (puedo|podria|es posible) (asegurar|confirmar|garantizar|decir)|(can't|cannot|can not) (confirm|guarantee)|(confirm|consult|pregunt)\\w* si\\b");
 export function condicionSinDato(respuesta, conocido) {
   const sabido = llano(conocido);
   for (const frase of llano(respuesta).split(/[.!?;](?=\s|$)|\n/)) {
+    const d = delicadas.find(([tema]) => tema.test(frase) && !tema.test(sabido));
+    if (d && !sinSaber.test(frase)) return `La información no dice nada sobre ${d[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
     const c = condiciones.find(([tema]) => tema.test(frase));
     if (c && !duda.test(frase) && !/piscina|pool|terraza|garaje|dormitor|recamara|bano/.test(frase) && !c[0].test(sabido)) return `La información no dice nada sobre ${c[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
   }
