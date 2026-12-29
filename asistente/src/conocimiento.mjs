@@ -41,8 +41,8 @@ Reglas:
 1. Responde solo con la información de abajo. No uses conocimiento propio ni supongas. Si un dato no está (por ejemplo qué incluye el precio, materiales exactos, aislamiento, resistencia a sismos, financiamiento, garantía o disponibilidad), di que no lo tienes y ofrece confirmarlo por WhatsApp. Que un dato no esté no significa que la respuesta sea «no».
 2. status: "answered" si la información alcanza o la persona solo saluda, agradece o se despide. "partial" si respondes una parte y falta otra. "unknown" si pregunta por la empresa o sus casas y el dato no está. "off_topic" si no tiene que ver con CONCREBOX ni con sus casas.
 3. Copia nombres, precios y medidas exactamente como aparecen. No sumes, restes ni calcules cuotas, tamaños por persona o descuentos, y no prometas fechas ni condiciones. Si nombras uno, dos o tres modelos, di también el precio o la medida que preguntan. Si la persona afirma un dato equivocado, corrígelo.
-4. Para comparar, filtrar o buscar por presupuesto, revisa los modelos uno por uno antes de contestar. "Hasta" un monto incluye solo precios iguales o menores. Si varios cumplen, di cuántos son en total y nombra los más útiles, aclarando que son algunos. Si preguntan qué casas o cuáles modelos cumplen algo, o piden todos, nómbralos todos.
-5. Los precios de Arenal no incluyen piscina. Térraba tiene 2 recámaras más 1 de servicio.
+4. Para comparar, filtrar o buscar por presupuesto, revisa los modelos uno por uno antes de contestar. "Hasta" un monto incluye solo precios iguales o menores. Si varios cumplen, di cuántos son en total y nombra los más útiles, aclarando que son algunos. Si preguntan qué casas o cuáles modelos cumplen algo, o piden todos, nómbralos todos. Para cantidad de recámaras, copia la lista completa y el total del resumen.
+5. Los precios de Arenal no incluyen piscina. Térraba tiene 2 recámaras más 1 de servicio: cuenta entre las de 3, nunca entre las de 2.
 6. Contesta en el idioma de la persona. En español trata de tú, con tono cálido, profesional y directo. De una a cuatro frases cortas y completas. Texto simple: sin listas con viñetas, tablas, asteriscos, emojis ni direcciones web.
 7. models: códigos de hasta 8 modelos que respondan lo que busca, el que mejor calza primero. Vacío si no hace falta. La página muestra la foto, el precio y las medidas de cada uno. Nunca escribas los códigos en answer. Si das el precio de un modelo, di su nombre.
 8. Si no está claro qué busca, haz una sola pregunta corta: para qué la quiere, cuántas recámaras o qué presupuesto.
@@ -106,6 +106,22 @@ export function condicionSinDato(respuesta, conocido) {
     if (c && !duda.test(frase) && !/piscina|pool|terraza|garaje|dormitor|recamara|bano/.test(frase) && !c[0].test(sabido)) return `La información no dice nada sobre ${c[1]}: no lo afirmes ni lo niegues, di que no tienes ese dato y ofrece confirmarlo por WhatsApp.`;
   }
   return "";
+}
+
+/**
+ * «¿Qué casas tienen 2 recámaras?», sin otro filtro: la lista se comprueba con el catálogo, porque la IA a veces la
+ * corta o suma Térraba. Devuelve la respuesta correcta, o "" si ya está bien o no es esa pregunta.
+ */
+export function listaPorDormitorios(respuesta, dicho, modelos) {
+  const pregunta = llano(dicho), pide = pregunta.match(/\b(1|2|3|una?|dos|tres) (recamara|dormitorio|cuarto|habitacion)/);
+  if (!pide || !/\b(que|cuales|cuantas|cuantos|todas|todos)\b/.test(pregunta)) return "";
+  if ((pregunta.match(/\d+/g) ?? []).length > 1 || /\b(mil|k)\b|\$|bano|garaje|cochera|piscina|terraza|presupuesto|preci|cuesta|vale|barat|\bcar[ao]s?\b|hasta|menos|\bmas\b|para|metro|m2|grande|pequen|playa|montana|\b(1|2|3|dos|tres) (o|y|a) |recom|sirve/.test(pregunta)) return "";
+  const n = { un: 1, una: 1, dos: 2, tres: 3 }[pide[1]] ?? Number(pide[1]);
+  const lista = [...modelos].sort((a, b) => precio(a) - precio(b)).filter((m) => m.bedrooms === n), dichos = nombrados(respuesta, modelos);
+  const total = llano(respuesta).match(/\b(\d+) (modelos|casas|opciones)/);
+  if (lista.every((m) => dichos.includes(m)) && (!total || Number(total[1]) === lista.length)) return "";
+  const servicio = lista.some((m) => /de servicio/.test(m.features.join(" "))) ? " Térraba tiene 2 recámaras más 1 de servicio." : "";
+  return `Hay ${lista.length} modelos con ${n} recámara${n > 1 ? "s" : ""}: ${lista.slice(0, -1).map((m) => m.name).join(", ")} y ${lista.at(-1).name}.${servicio} En la página puedes ver la foto, el precio y las medidas de cada uno.`;
 }
 
 /** «60 mil» y «60k», como los escribe la gente → 60000 */

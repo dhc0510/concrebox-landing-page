@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { catalogModels as modelos } from "../../data/catalog.ts";
-import { condicionSinDato, informacion, llano, nombresBien, problema } from "../src/conocimiento.mjs";
+import { condicionSinDato, informacion, listaPorDormitorios, llano, nombresBien, problema } from "../src/conocimiento.mjs";
 import { conversacion, crear } from "../src/responder.mjs";
 
 const leer = (r) => readFileSync(new URL(r, import.meta.url), "utf8"), marca = leer("../MARCA.txt"), extra = leer("../INFORMACION-EXTRA.txt");
@@ -31,6 +31,15 @@ test("las notas con # no llegan al chatbot y lo demás sí", () => {
 });
 test("cuenta las casas por dormitorios sin separar por baños", () => {
   assert.match(info, /Con 2 dormitorios, sin importar los baños, hay 11: .*Tapantí, Modelo Irazú.*Modelo Miravalles/);
+});
+test("la lista por recámaras sale completa aunque la IA la corte o sume Térraba", () => {
+  const mala = "Hay 12 modelos con 2 recámaras. Algunos son Casa New York, Modelo Tenorio y Modelo Térraba.";
+  const lista = (q, r = mala) => listaPorDormitorios(r, q, modelos), bien = lista("¿Qué casas tienen 2 recámaras?");
+  assert.match(bien, /^Hay 11 modelos con 2 recámaras: Casa New York, .* y Casa Londres\./);
+  assert.ok(!bien.includes("Térraba"));
+  assert.equal(lista("¿Qué casas tienen dos recámaras?", bien), "");
+  assert.match(lista("¿Cuáles tienen 3 recámaras?"), /^Hay 3 modelos con 3 recámaras: .*Térraba tiene 2 recámaras más 1 de servicio\./);
+  for (const q of ["¿Qué casa de 2 recámaras es la más barata?", "¿Qué casas de 2 recámaras tienen piscina?", "Tengo 90 mil, ¿qué casas de 2 recámaras hay?", "¿Cuáles tienen 2 o 3 recámaras?", "Hola"]) assert.equal(lista(q), "", q);
 });
 test("no afirma materiales ni resistencia que la empresa no ha dado", () => {
   for (const t of ["Las casas son de acero.", "Están hechas de concreto.", "Resisten terremotos.", "They are earthquake resistant.", "Tienen estructura metálica.", "Las paredes son de gypsum.", "Tienen aislamiento térmico.", "Resisten vientos fuertes.", "Resisten sismos sin problema, consulta por WhatsApp.", "Las casas de 2 recámaras resisten terremotos."]) assert.ok(condicionSinDato(t, marca), t);
