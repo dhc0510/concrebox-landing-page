@@ -29,6 +29,13 @@ test("las notas con # no llegan al chatbot y lo demás sí", () => {
   assert.ok(!info.includes("Garantía"));
   assert.ok(informacion(modelos, marca, "\uFEFF# nota\nGarantía de prueba").includes("Garantía de prueba"));
 });
+test("cuenta las casas por dormitorios sin separar por baños", () => {
+  assert.match(info, /Con 2 dormitorios, sin importar los baños, hay 11: .*Tapantí, Modelo Irazú.*Modelo Miravalles/);
+});
+test("no afirma materiales ni resistencia que la empresa no ha dado", () => {
+  for (const t of ["Las casas son de acero.", "Están hechas de concreto.", "Resisten terremotos.", "They are earthquake resistant."]) assert.ok(condicionSinDato(t, marca), t);
+  for (const t of ["No tengo ese dato sobre la resistencia a sismos.", "Los módulos se arman en planta y los paneles se cortan a medida."]) assert.equal(condicionSinDato(t, marca), "", t);
+});
 test("detecta cifras inventadas y precios cruzados", () => {
   assert.equal(falla("La Casa Tokio cuesta B/. 95,641.50 y mide 99.23 m²."), "");
   assert.equal(falla("Escríbenos al +507 6827-2867."), "");

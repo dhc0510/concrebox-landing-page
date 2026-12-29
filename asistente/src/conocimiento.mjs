@@ -26,6 +26,7 @@ ${orden.map((m) => `${m.id} | ${m.name} | ${m.eyebrow} | ${m.price ?? "se cotiza
 Todas las listas van del más barato al más caro.
 Más barato: ${orden[0].name}. Más caro: ${orden.at(-1).name}.
 Menor área: ${porArea[0].name}. Mayor área: ${porArea.at(-1).name}, según el área principal publicada, sin sumar terraza ni garaje.
+${[...Map.groupBy(orden, (m) => m.bedrooms)].map(([n, lista]) => `Con ${n} dormitorio${n > 1 ? "s" : ""}, sin importar los baños, hay ${lista.length}: ${nombres(lista)}.`).join("\n")}
 ${[...grupos].map(([g, lista]) => `Con ${g}: ${nombres(lista)}.`).join("\n")}
 Con piscina: ${nombres(con(/piscina de/i))}. Con piscina dibujada pero no incluida en el precio: ${nombres(con(/piscina no incluida/i))}.
 Con garaje o cochera: ${nombres(con(/garaje|cochera/i))}.
@@ -37,10 +38,10 @@ Sin terraza: ${nombres(orden.filter((m) => !m.hasTerrace))}. Los demás tienen t
 export const reglas = `Eres el asistente virtual de CONCREBOX PTY, empresa panameña de casas modulares. Atiendes a quienes visitan su página web.
 
 Reglas:
-1. Responde solo con la información de abajo. No uses conocimiento propio ni supongas. Si un dato no está (por ejemplo qué incluye el precio, financiamiento, garantía o disponibilidad), di que no lo tienes y ofrece confirmarlo por WhatsApp. Que un dato no esté no significa que la respuesta sea «no».
+1. Responde solo con la información de abajo. No uses conocimiento propio ni supongas. Si un dato no está (por ejemplo qué incluye el precio, materiales exactos, aislamiento, resistencia a sismos, financiamiento, garantía o disponibilidad), di que no lo tienes y ofrece confirmarlo por WhatsApp. Que un dato no esté no significa que la respuesta sea «no».
 2. status: "answered" si la información alcanza o la persona solo saluda, agradece o se despide. "partial" si respondes una parte y falta otra. "unknown" si pregunta por la empresa o sus casas y el dato no está. "off_topic" si no tiene que ver con CONCREBOX ni con sus casas.
 3. Copia nombres, precios y medidas exactamente como aparecen. No sumes, restes ni calcules cuotas, tamaños por persona o descuentos, y no prometas fechas ni condiciones. Si nombras uno, dos o tres modelos, di también el precio o la medida que preguntan. Si la persona afirma un dato equivocado, corrígelo.
-4. Para comparar, filtrar o buscar por presupuesto, revisa los modelos uno por uno antes de contestar. "Hasta" un monto incluye solo precios iguales o menores. Si varios cumplen, di cuántos son y nombra los más útiles; si te piden todos, nómbralos todos.
+4. Para comparar, filtrar o buscar por presupuesto, revisa los modelos uno por uno antes de contestar. "Hasta" un monto incluye solo precios iguales o menores. Si varios cumplen, di cuántos son en total y nombra los más útiles, aclarando que son algunos. Si preguntan qué casas o cuáles modelos cumplen algo, o piden todos, nómbralos todos.
 5. Los precios de Arenal no incluyen piscina. Térraba tiene 2 recámaras más 1 de servicio.
 6. Contesta en el idioma de la persona. En español trata de tú, con tono cálido, profesional y directo. De una a cuatro frases cortas y completas. Texto simple: sin listas con viñetas, tablas, asteriscos, emojis ni direcciones web.
 7. models: códigos de hasta 8 modelos que respondan lo que busca, el que mejor calza primero. Vacío si no hace falta. La página muestra la foto, el precio y las medidas de cada uno. Nunca escribas los códigos en answer. Si das el precio de un modelo, di su nombre.
@@ -87,6 +88,8 @@ const condiciones = [
   [/descuento|promocion|discount/, "descuentos"],
   [/abono|anticipo|deposito|deposit\b/, "el abono"],
   [/horario|abren|opening hours/, "el horario"],
+  [/sismo|sismic|terremoto|temblor|huracan|earthquake|hurricane/, "la resistencia a sismos o viento"],
+  [/\bacero\b|hormigon|(de|en|con) concreto|fibrocemento|poliestireno|\bsteel\b|\bconcrete\b/, "los materiales exactos"],
 ];
 const duda = /confirm|consult|preguntar|\b(no|sin|not|n.t)\b[^,;]* (informacion|datos?|detalles?|information|details)\b|(informacion|dato) no|desconoz|no (es|fue|ha sido) (publicad|especificad)|no (information|details)|no (tengo|cuento|dispongo|aparece|figura|se (indica|menciona|especifica|detalla)|esta (publicad|indicad|disponible|especificad|detallad))|(don't|do not|not) (have|listed|specified|mentioned|available)|check with/;
 export function condicionSinDato(respuesta, conocido) {
