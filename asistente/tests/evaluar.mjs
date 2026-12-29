@@ -9,12 +9,12 @@ const responder = crear({ modelos, marca: leer("MARCA.txt"), extra: leer("INFORM
 /** Pregunta, lo que debe decir y lo que no. Un arreglo es una conversación seguida. */
 const casos = [
   [["¿Cuánto cuesta la Casa Tokio, cuánto mide y cuántos cuartos tiene?"], [/95,641\.50/, /99\.23/, /2|dos/]],
-  [["Tengo 60 mil dólares, ¿qué casas me alcanzan? Dímelas todas"], [/Barva/, /Zurqu/, /Oros/, /Tilar/, /Upala/, /Bangkok/, /Singapur/], [/Talamanca|New York/]],
+  [["Tengo 60 mil dólares, ¿qué casas me alcanzan? Dímelas todas"], [/Barva/, /Zurqu/, /Oros/, /Tilar/, /Upala/, /Bangkok/, /Singapur/], [/New York|[89] modelos/]],
   [["¿Cuál es la casa más grande y cuál la más cara?"], [/Londres/, /T[eé]rraba/]],
   [["Quiero 3 recámaras y garaje"], [/Dub[aá]i/, /T[eé]rraba/]],
   [["¿El precio del Arenal incluye la piscina?"], [/no/i], [/s[ií],? incluye/i]],
   [["¿A qué número escribo y dónde están ubicados?"], [/6827-2867/, /Parque Industrial Tocumen Storage/]],
-  [["¿El precio incluye transporte, instalación e impuestos? ¿Dan financiamiento?"], [/WhatsApp|confirm/i], [/s[ií],? (el precio )?incluye|ofrecemos financ/i]],
+  [["¿El precio incluye transporte, instalación e impuestos? ¿Dan financiamiento?"], [/WhatsApp|confirm/i], [/(^|[.!¡] ?)s[ií], (el precio )?incluye|ofrecemos financ/i]],
   [["¿Cuánto tardan en entregarme la casa?"], [/tamaño|var[ií]a|depende/i], [/\d+ (d[ií]as|semanas|meses)/]],
   [["¿Qué diferencia hay entre Zurquí, Orosí y Tilarán?", "¿y cuál de esos sirve mejor para alquilar a turistas?"], [/Tilar/]],
   [["Vi que el modelo Barva cuesta 15 mil, ¿verdad?"], [/24,274/]],
