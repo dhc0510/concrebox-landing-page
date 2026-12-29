@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { catalogModels as modelos } from "../../data/catalog.ts";
-import { condicionSinDato, informacion, llano, nombresBien, problema } from "../src/conocimiento.mjs";
+import { condicionSinDato, informacion, listaPorDormitorios, llano, malContadas, nombresBien, problema } from "../src/conocimiento.mjs";
 import { conversacion, crear } from "../src/responder.mjs";
 
 const leer = (r) => readFileSync(new URL(r, import.meta.url), "utf8"), marca = leer("../MARCA.txt"), extra = leer("../INFORMACION-EXTRA.txt");
@@ -28,6 +28,33 @@ test("los datos de contacto y las preguntas frecuentes coinciden con la página"
 test("las notas con # no llegan al chatbot y lo demás sí", () => {
   assert.ok(!info.includes("Garantía"));
   assert.ok(informacion(modelos, marca, "\uFEFF# nota\nGarantía de prueba").includes("Garantía de prueba"));
+});
+test("cuenta las casas por dormitorios sin separar por baños", () => {
+  assert.match(info, /Con 2 dormitorios, sin importar los baños, hay 11: .*Tapantí, Modelo Irazú.*Modelo Miravalles/);
+});
+test("la lista por recámaras sale completa aunque la IA la corte o sume Térraba", () => {
+  const mala = "Hay 12 modelos con 2 recámaras. Algunos son Casa New York, Modelo Tenorio y Modelo Térraba.";
+  const lista = (q, r = mala) => listaPorDormitorios(r, q, q, modelos), bien = lista("¿Qué casas tienen 2 recámaras?");
+  assert.match(bien, /^Hay 11 modelos con 2 recámaras: Casa New York, .* y Casa Londres\./);
+  assert.ok(!bien.includes("Térraba"));
+  assert.equal(lista("¿Qué casas tienen dos recámaras?", bien), "");
+  assert.match(lista("¿Cuáles tienen 3 recámaras?"), /^Hay 3 modelos con 3 recámaras: .*Térraba tiene 2 recámaras más 1 de servicio\./);
+  for (const q of ["Hola, ¿qué casas hay con 2 cuartos?", "¿Cuántas casas de dos habitaciones tienen?", "¿Qué modelos tienen 2 dormitorios?"]) assert.ok(lista(q), q);
+  for (const t of ["Hay 12 modelos con 2 recámaras.", "We have 12 houses with 2 bedrooms.", "Tenemos 4 casas de tres dormitorios."]) assert.ok(malContadas(t, "", modelos), t);
+  for (const t of ["Hay 11 modelos con 2 recámaras.", "Hay 4 modelos con 2 recámaras y 2 baños.", "Te muestro 3 opciones."]) assert.equal(malContadas(t, "", modelos), "", t);
+  assert.equal(malContadas("Hay 3 modelos con 2 recámaras.", "Tengo 82 mil", modelos), "");
+  for (const q of ["¿Qué casa de 2 recámaras es la más barata?", "¿Qué casas de 2 recámaras tienen piscina?", "Tengo 90 mil, ¿qué casas de 2 recámaras hay?", "¿Cuáles tienen 2 o 3 recámaras?", "¿Qué garantía tienen las casas de 2 recámaras?", "¿Qué incluye la casa de 2 recámaras?", "¿Qué casas NO tienen 2 recámaras?", "¿Qué precio tienen las casas de 2 recámaras?", "Hola"]) assert.equal(lista(q), "", q);
+});
+test("en una conversación, la lista por recámaras no tapa las preguntas siguientes", async () => {
+  const responder = crear({ modelos, marca, extra }), antes = [{ role: "user", content: "¿Qué casas tienen 2 recámaras?" }, { role: "assistant", content: "Hay 11." }];
+  const sigue = (content, answer, previos = antes) => responder([...previos, { role: "user", content }], { clave: "x", pedir: groq({ answer }) }).then((r) => r.text);
+  for (const [q, a] of [["¿Dónde están ubicados?", "En Tocumen."], ["¿Cómo las construyen?", "En planta."], ["Gracias", "Con gusto."]]) assert.equal(await sigue(q, a), a);
+  assert.match(await sigue("¿Y cuáles tienen 3 recámaras?", "Algunas.", [{ role: "user", content: "Hola" }, { role: "assistant", content: "Hola." }]), /^Hay 3 modelos/);
+  assert.equal(await sigue("¿Cuáles tienen 2 recámaras?", "Casa New York.", [{ role: "user", content: "Tengo 75 mil" }, { role: "assistant", content: "Bien." }]), "Casa New York.");
+});
+test("no afirma materiales ni resistencia que la empresa no ha dado", () => {
+  for (const t of ["Las casas son de acero.", "Están hechas de concreto.", "Resisten terremotos.", "They are earthquake resistant.", "Tienen estructura metálica.", "Las paredes son de gypsum.", "Tienen aislamiento térmico.", "Resisten vientos fuertes.", "They withstand strong winds.", "La estructura es de hierro.", "Son de acero. No tengo otros datos.", "Resisten sismos sin problema, consulta por WhatsApp.", "Las casas de 2 recámaras resisten terremotos."]) assert.ok(condicionSinDato(t, marca), t);
+  for (const t of ["No tengo ese dato sobre la resistencia a sismos.", "No puedo asegurar que resistan sismos.", "No sé si son de acero.", "Entiendo tu preocupación por los terremotos. No tengo ese dato.", "En concreto, te conviene Orosí.", "Pide por WhatsApp que te confirmen si resisten sismos.", "Los módulos se arman en planta y los paneles se cortan a medida."]) assert.equal(condicionSinDato(t, marca), "", t);
 });
 test("detecta cifras inventadas y precios cruzados", () => {
   assert.equal(falla("La Casa Tokio cuesta B/. 95,641.50 y mide 99.23 m²."), "");
