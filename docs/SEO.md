@@ -25,6 +25,7 @@ No se promete ranking. La optimización implementada reduce fricción técnica p
 | Meta keywords | Removido | No se usa porque es obsoleto |
 | Robots | Cubierto | `public/robots.txt` |
 | Sitemap | Cubierto | `public/sitemap.xml` |
+| Ícono | Cubierto | Logo en `public/favicon.ico`, `favicon.svg`, `icon-192.png` (Google) y `apple-touch-icon.png` (iPhone) |
 | JSON-LD | Cubierto | `WebSite`, `HomeAndConstructionBusiness`, `FAQPage` |
 | H1 | Cubierto | Un H1 principal en el hero |
 | Enlaces internos | Cubierto | Checks validan que los anchors existan |
