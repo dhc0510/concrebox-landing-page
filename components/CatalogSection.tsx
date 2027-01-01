@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -259,7 +260,7 @@ export function CatalogSection() {
             hasActiveFilters={hasActiveFilters}
           />
 
-          <motion.div
+          <m.div
             layout="position"
             ref={gridRef}
             id="catalogo-modelos"
@@ -267,7 +268,7 @@ export function CatalogSection() {
           >
             <AnimatePresence mode="popLayout">
               {filteredModels.map((model, index) => (
-                <motion.div
+                <m.div
                   layout
                   key={`${model.id}-${model.name}`}
                   className="catalog-card"
@@ -281,10 +282,10 @@ export function CatalogSection() {
                   }}
                 >
                   <ModelCard model={model} onOpen={openFromCard} />
-                </motion.div>
+                </m.div>
               ))}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
 
           {filteredModels.length > firstOnPhone && (
             <div

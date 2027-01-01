@@ -57,6 +57,8 @@ body { background: var(--surface); color: var(--text); }
 .map-card__marker > div { background: var(--surface-card); }
 .footer__middle a:hover { color: var(--text); }
 .footer .brand-lockup--light { color: var(--text); }
+/* El dorado del logo no se lee sobre fondo claro. */
+:is(.footer, .mobile-menu) :is(.brand-word span, .brand-pty) { color: var(--accent-text); }
 
 .navbar { grid-template-columns: auto 1fr auto; gap: 22px; }
 .desktop-nav { justify-content: center; gap: clamp(12px, 1.3vw, 24px); }

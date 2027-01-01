@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
+import * as m from "framer-motion/m";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, MessageCircle, Ruler, X } from "lucide-react";
 import type { CatalogModel } from "@/data/catalog";
@@ -71,7 +72,7 @@ export function ModelGalleryModal({
   return (
     <AnimatePresence>
       {model && (
-        <motion.div
+        <m.div
           className="model-modal"
           role="dialog"
           aria-modal="true"
@@ -83,7 +84,7 @@ export function ModelGalleryModal({
             if (event.target === event.currentTarget) onClose();
           }}
         >
-          <motion.div
+          <m.div
             className="model-modal__dialog"
             initial={grown ? false : { opacity: 0, y: 24, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -200,8 +201,8 @@ export function ModelGalleryModal({
                 Consultar este modelo
               </a>
             </footer>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

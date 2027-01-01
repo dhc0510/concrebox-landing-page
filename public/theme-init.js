@@ -23,4 +23,7 @@
   });
   media.addEventListener('change', resolve);
   resolve();
+  // Primera visita sin salto a una sección: se pinta antes lo que está en pantalla (ver FirstPaint.tsx).
+  var visit = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  if (visit && visit.type === 'navigate' && !location.hash) document.documentElement.dataset.opening = 'true';
 })();

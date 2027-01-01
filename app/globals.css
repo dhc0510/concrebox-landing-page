@@ -20,6 +20,21 @@
   box-sizing: border-box;
 }
 
+/* Solo mientras la página abre: lo que aún no se ve se prepara después (FirstPaint.tsx). */
+:root[data-opening] main > :is(section, .showcase, footer):not(#inicio) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;

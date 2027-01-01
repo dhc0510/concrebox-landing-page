@@ -60,6 +60,7 @@ Contenido administrado automáticamente. No editar dentro de los marcadores.
 - `AGENTS.md` — archivo
 - `app` — directorio
 - `asistente` — directorio
+- `assets` — directorio
 - `components` — directorio
 - `data` — directorio
 - `docs` — directorio

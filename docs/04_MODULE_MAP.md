@@ -74,7 +74,10 @@ Actualizada únicamente la ficha de Upala y sus cuatro vistas en `data/catalog.t
 
 - `components/LotPlanner.tsx` y `data/terreno.ts`: terreno a escala, lugar libre para cada casa (`place`), acomodo en filas (`inRows`) y evento para probar un modelo.
 - `components/HeroCopy.tsx`: título, accesos y datos del inicio. `components/HeroDayNight.tsx`: inicio del día a la noche.
-- `public/images/inicio/`: `hora-*.webp` salen de `terrain-wide.jpg` (mediodía, tarde y noche); `interior-noche.webp`, de `interior-optimized.jpg`.
+- `assets/inicio/`: fotos del inicio y de la vitrina. `hora-*` salen de `terrain-wide.jpg` (mediodía, tarde y noche), en AVIF y WebP: `ancha` es la foto completa y `alta`, el recorte central para teléfono vertical. `interior-noche.webp` sale de `interior-optimized.jpg`. Se importan desde el código para que lleven nombre único y se guarden un año en el navegador.
+- `components/FirstPaint.tsx` y `public/theme-init.js`: al abrir, el navegador pinta primero lo visible; las demás secciones se preparan después de cargar.
+- `components/useNear.ts`: avisa cuando una sección está por verse, para descargar sus fotos hasta entonces.
+- `components/motionFeatures.ts`: parte de `framer-motion` que se descarga después de cargar. En los componentes se usa `m.` y no `motion.`.
 - `data/contacto.ts`: enlace general de WhatsApp.
 - `components/ModelShowcase.tsx`: vitrina de casas.
 - `components/QuickBar.tsx`: barra fija de teléfono y tableta.

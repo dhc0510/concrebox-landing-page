@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   output: "export",
   trailingSlash: true,
+  // Los estilos viajan dentro del HTML: la página se pinta sin esperar otra descarga.
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     unoptimized: true,
   },

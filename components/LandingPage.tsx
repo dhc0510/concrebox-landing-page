@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LazyMotion } from "framer-motion";
+import * as m from "framer-motion/m";
 import {
   ArrowRight,
   ChevronDown,
@@ -35,6 +36,7 @@ import { CatalogSection } from "./CatalogSection";
 import { LotPlanner } from "./LotPlanner";
 import { ThemeToggle } from "./ThemeToggle";
 import { ChatAssistant } from "./ChatAssistant";
+import { FirstPaint } from "./FirstPaint";
 import { FloatingGuard } from "./FloatingGuard";
 
 
@@ -57,6 +59,13 @@ function InstagramIcon({ size = 24 }: { size?: number }) {
     </svg>
   );
 }
+
+/** Las animaciones se descargan aparte, después de mostrar la página. */
+const loadMotion = async () => {
+  if (document.readyState !== "complete")
+    await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  return (await import("./motionFeatures")).default;
+};
 
 const navItems = [
   ["Modelos", "#ver-modelos"],
@@ -289,12 +298,10 @@ export function LandingPage() {
   }, [lightbox, menuOpen]);
 
   return (
+    <LazyMotion features={loadMotion} strict>
     <main>
       <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-        <a
-          href="#inicio"
-          aria-label="CONCREBOX PTY, inicio"
-        >
+        <a href="#inicio">
           <Logo />
         </a>
         <nav className="desktop-nav" aria-label="Navegación principal">
@@ -329,7 +336,7 @@ export function LandingPage() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             className="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -351,7 +358,7 @@ export function LandingPage() {
             </div>
             <nav>
               {navItems.slice(2).map(([label, href], index) => (
-                <motion.a
+                <m.a
                   key={label}
                   href={href}
                   onClick={() => setMenuOpen(false)}
@@ -361,7 +368,7 @@ export function LandingPage() {
                 >
                   {label}
                   <ArrowRight size={18} aria-hidden="true" />
-                </motion.a>
+                </m.a>
               ))}
             </nav>
             <div className="mobile-menu__actions">
@@ -369,7 +376,7 @@ export function LandingPage() {
                 <MessageCircle size={20} aria-hidden="true" /> <span>Cotizar mi proyecto</span>
               </a>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -662,7 +669,7 @@ export function LandingPage() {
                 <button onClick={() => setLightbox(item)}>
                   <Image
                     src={item.src}
-                    alt={item.title}
+                    alt={`${item.title}: casa modular CONCREBOX`}
                     fill
                     sizes="(max-width: 720px) 100vw, 50vw"
                   />
@@ -679,7 +686,7 @@ export function LandingPage() {
 
       <AnimatePresence>
         {lightbox && (
-          <motion.div
+          <m.div
             className="lightbox"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -693,7 +700,7 @@ export function LandingPage() {
             >
               <X />
             </button>
-            <motion.div
+            <m.div
               className="lightbox__image"
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -702,8 +709,8 @@ export function LandingPage() {
             >
               <Image src={lightbox.src} alt={lightbox.title} fill sizes="95vw" />
               <span>{lightbox.title}</span>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -956,14 +963,16 @@ export function LandingPage() {
         target="_blank"
         rel="noopener noreferrer"
         className="floating-whatsapp"
-        aria-label="Contactar a CONCREBOX por WhatsApp"
+        aria-label="Hablemos por WhatsApp con CONCREBOX"
       >
         <MessageCircle />
         <span>Hablemos</span>
       </a>
       <ChatAssistant />
+      <FirstPaint />
       <FloatingGuard />
       <QuickBar whatsapp={whatsapp} />
     </main>
+    </LazyMotion>
   );
 }

@@ -31,9 +31,25 @@ No se promete ranking. La optimización implementada reduce fricción técnica p
 | Enlaces internos | Cubierto | Checks validan que los anchors existan |
 | Enlaces externos | Cubierto | Checks validan apertura segura |
 | Imágenes críticas | Mejorado | JPG optimizados para hero, sistema, modelos y galería |
-| Lighthouse | Pendiente | No se agregó dependencia pesada; usar PageSpeed Insights o Lighthouse local si se requiere |
+| Lighthouse | Medido el 2027-01-01 | Ver «Accesibilidad y velocidad». No se agregó como dependencia |
+
+## Accesibilidad y velocidad — 2027-01-01
+
+Copia local compilada, con Lighthouse: accesibilidad, prácticas recomendadas y SEO en 100, en celular y computadora. Con la conexión lenta de la prueba, la foto principal pasó de unos 4.1 a 5.4 s a unos 2.1 s. También se revisaron con axe los modos día y noche, el menú, la ficha y el chat: sin fallas.
+
+Para conservarla:
+
+- El dorado `--gold` no se usa en texto sobre fondo claro: ahí va `--accent-text`.
+- Todo lo que se toca mide al menos 24 × 24 px, aunque el dibujo sea menor (puntos de las tarjetas).
+- Un `aria-label` contiene el texto visible del botón. El `alt` no repite el título que ya se lee al lado.
+- En el inicio solo la primera foto se descarga al abrir; la tarde y la noche llegan después.
+- Los estilos viajan dentro del HTML (`inlineCss` en `next.config.ts`). Dentro de `image-set()` no se resuelven las rutas: usar `url()` simple.
+
+«Métricas web principales» de PageSpeed sale de visitas reales de los últimos 28 días: tarda hasta ese plazo en reflejar un cambio.
 
 ## Assets optimizados
+
+Los JPG de esta tabla se volvieron a comprimir el 2027-01-01 (entre 127 y 231 KB), igual que `brand-editorial-01` a `05` y `terrain-wide.jpg`. La columna «Después» es la medida de la primera vez.
 
 Se crearon versiones JPG optimizadas para las imágenes principales de la landing:
 

@@ -22,6 +22,7 @@ import {
   type Spot,
 } from "@/data/terreno";
 import { Reveal } from "./Reveal";
+import { useNear } from "./useNear";
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max));
 
@@ -106,6 +107,7 @@ function LotMap({
 }) {
   const id = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
+  const near = useNear(svgRef);
   const grab = useRef<{ key: number; x: number; y: number } | null>(null);
   const size = Math.max(lot.width, lot.depth);
   const pad = size * 0.13;
@@ -251,7 +253,7 @@ function LotMap({
                   preserveAspectRatio="none"
                 >
                   <rect width="1" height="1" fill="#f6f3ec" />
-                  {plan && crop && <image href={plan.src} width="1" height="1" preserveAspectRatio="none" />}
+                  {near && plan && crop && <image href={plan.src} width="1" height="1" preserveAspectRatio="none" />}
                 </svg>
               </g>
               <rect

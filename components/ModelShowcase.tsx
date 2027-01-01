@@ -6,9 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { openModelEvent } from "@/data/asistente";
 import { catalogModels } from "@/data/catalog";
 import { lotModels, tryOnLotEvent } from "@/data/terreno";
+import { useNear } from "./useNear";
 
 /** Vitrina: todas las casas del catálogo, una a la vez. Se actualiza sola con `data/catalog.ts`. */
 export function ModelShowcase() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const near = useNear(sectionRef);
   const listRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
   const model = catalogModels[current];
@@ -57,7 +60,7 @@ export function ModelShowcase() {
   };
 
   return (
-    <div className="showcase" id="vitrina">
+    <div className={`showcase ${near ? "is-near" : ""}`} id="vitrina" ref={sectionRef}>
       <div className="showcase__head">
         <h2>Elige la tuya</h2>
         <p>Toca la que te guste para ver su ficha.</p>
@@ -68,7 +71,6 @@ export function ModelShowcase() {
           <li key={item.id}>
             <button
               type="button"
-              aria-label={`Ver la ficha de ${item.name}`}
               onClick={() =>
                 index === current
                   ? window.dispatchEvent(new CustomEvent(openModelEvent, { detail: item.id }))
@@ -76,6 +78,7 @@ export function ModelShowcase() {
               }
               onFocus={(event) => event.currentTarget.matches(":focus-visible") && go(index)}
             >
+              <span className="sr-only">Ver la ficha de </span>
               <span className="showcase__photo">
                 <Image src={item.images[0].src} alt="" fill loading="lazy" sizes="(max-width: 760px) 82vw, 760px" />
               </span>

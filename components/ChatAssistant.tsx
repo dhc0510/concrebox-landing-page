@@ -45,7 +45,7 @@ export function ChatAssistant() {
       type="button"
       className="chat-launcher"
       onClick={() => setOpen(true)}
-      aria-label="Preguntar al asistente de CONCREBOX"
+      aria-label="Pregúntame: asistente de CONCREBOX"
     >
       <ChatFigure />
       <span>Pregúntame</span>

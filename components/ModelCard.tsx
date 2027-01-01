@@ -71,7 +71,7 @@ export function ModelCard({
           type="button"
           className="catalog-card__zoom"
           onClick={() => onOpen(model, activeImage, mediaRef.current)}
-          aria-label={`Ver ${image.label.toLowerCase()} de ${model.name} en tamaño completo`}
+          aria-label={`Ver imagen completa: ${image.label.toLowerCase()} de ${model.name}`}
         >
           <span>
             <Expand size={18} />

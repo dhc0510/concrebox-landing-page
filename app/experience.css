@@ -346,7 +346,7 @@
 .hour__stage { --hour: 1; position: relative; height: 100svh; min-height: 540px; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .hour__photo { position: absolute; inset: 0 0 auto; height: 66%; background: #1c2536; }
 .hour__photo > div { position: absolute; inset: 0; will-change: opacity; }
-.hour__photo img { object-fit: cover; object-position: 54% 60%; }
+.hour__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% 60%; }
 .hour__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 10, 12, 0.55) 0, transparent 18%, transparent 36%, rgba(12, 14, 13, 0.86) 52%, #0c0e0d 65%); pointer-events: none; }
 .hour__content { position: absolute; right: 20px; bottom: 20px; left: 20px; }
 .hour__control { margin-bottom: 16px; }
@@ -399,7 +399,9 @@
 }
 
 /* ---------- Vitrina ---------- */
-.showcase { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(56px, 9vh, 96px) 0; background: linear-gradient(180deg, rgba(9, 10, 9, 0.55), rgba(9, 10, 9, 0.8)), url("/images/inicio/interior-noche.webp") 50% 50% / cover #0c0e0d; color: #fff; }
+.showcase { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: clamp(56px, 9vh, 96px) 0; background: linear-gradient(180deg, rgba(9, 10, 9, 0.55), rgba(9, 10, 9, 0.8)) #0c0e0d; color: #fff; }
+/* La foto de fondo se descarga cuando la vitrina está por entrar en pantalla. */
+.showcase.is-near { background: linear-gradient(180deg, rgba(9, 10, 9, 0.55), rgba(9, 10, 9, 0.8)), url("../assets/inicio/interior-noche.webp") 50% 50% / cover #0c0e0d; }
 .showcase__head { width: min(1240px, calc(100% - 40px)); margin-inline: auto; text-align: center; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.55); }
 .showcase h2 { margin: 0; font: 500 clamp(33px, 6vw, 62px) / 1.05 var(--font-display); letter-spacing: -0.035em; }
 .showcase__head p { margin: 10px 0 0; color: #eceae2; font-size: 16px; }

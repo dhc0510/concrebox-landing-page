@@ -1,9 +1,48 @@
 "use client";
 
-import Image from "next/image";
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import diaAlta from "@/assets/inicio/hora-dia-alta.avif";
+import diaAltaWebp from "@/assets/inicio/hora-dia-alta.webp";
+import diaAncha from "@/assets/inicio/hora-dia-ancha.avif";
+import diaAnchaWebp from "@/assets/inicio/hora-dia-ancha.webp";
+import nocheAlta from "@/assets/inicio/hora-noche-alta.avif";
+import nocheAltaWebp from "@/assets/inicio/hora-noche-alta.webp";
+import nocheAncha from "@/assets/inicio/hora-noche-ancha.avif";
+import nocheAnchaWebp from "@/assets/inicio/hora-noche-ancha.webp";
+import tardeAlta from "@/assets/inicio/hora-tarde-alta.avif";
+import tardeAltaWebp from "@/assets/inicio/hora-tarde-alta.webp";
+import tardeAncha from "@/assets/inicio/hora-tarde-ancha.avif";
+import tardeAnchaWebp from "@/assets/inicio/hora-tarde-ancha.webp";
 import { HeroCopy, HeroFacts } from "./HeroCopy";
+
+const photos = {
+  dia: { alta: diaAlta, altaWebp: diaAltaWebp, ancha: diaAncha, anchaWebp: diaAnchaWebp },
+  tarde: { alta: tardeAlta, altaWebp: tardeAltaWebp, ancha: tardeAncha, anchaWebp: tardeAnchaWebp },
+  noche: { alta: nocheAlta, altaWebp: nocheAltaWebp, ancha: nocheAncha, anchaWebp: nocheAnchaWebp },
+};
+/** Un teléfono vertical solo muestra el centro de la foto: recibe ese recorte y pesa la mitad. */
+const tall = "(max-width: 700px) and (max-aspect-ratio: 7/10)";
+
+function Photo({ hour, alt, first }: { hour: keyof typeof photos; alt: string; first?: boolean }) {
+  const photo = photos[hour];
+  return (
+    <picture>
+      <source media={tall} type="image/avif" srcSet={photo.alta.src} />
+      <source media={tall} type="image/webp" srcSet={photo.altaWebp.src} />
+      <source type="image/avif" srcSet={photo.ancha.src} />
+      <img
+        src={photo.anchaWebp.src}
+        alt={alt}
+        width={photo.anchaWebp.width}
+        height={photo.anchaWebp.height}
+        draggable={false}
+        decoding="async"
+        fetchPriority={first ? "high" : "low"}
+      />
+    </picture>
+  );
+}
 
 const start = 0.02;
 const end = 1;
@@ -25,6 +64,8 @@ export function HeroDayNight() {
   const rangeRef = useRef<HTMLInputElement>(null);
   const hourRef = useRef<HTMLOutputElement>(null);
   const frame = useRef(0);
+  /** La tarde y la noche se descargan después de la primera foto, para que la página abra rápido. */
+  const [allHours, setAllHours] = useState(false);
   const drag = useRef<{ x: number; value: number; width: number } | null>(null);
 
   const show = (value: number) => {
@@ -44,15 +85,25 @@ export function HeroDayNight() {
   };
 
   useEffect(() => {
+    if (document.readyState === "complete") {
+      const timer = window.setTimeout(() => setAllHours(true), 0);
+      return () => window.clearTimeout(timer);
+    }
+    const onLoad = () => setAllHours(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
+  useEffect(() => {
+    if (!allHours) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      show(end);
+      if (!rangeRef.current?.dataset.touched) show(end);
       return;
     }
     let cancelled = false;
-    show(start);
     // Empieza cuando las tres fotos están listas, para que no salte.
-    const photos = [...(stageRef.current?.querySelectorAll("img") ?? [])];
-    Promise.allSettled(photos.map((photo) => photo.decode())).then(() => {
+    const images = [...(stageRef.current?.querySelectorAll("img") ?? [])];
+    Promise.allSettled(images.map((image) => image.decode())).then(() => {
       if (cancelled || rangeRef.current?.dataset.touched) return;
       const from = performance.now() + 700;
       const step = (now: number) => {
@@ -66,10 +117,11 @@ export function HeroDayNight() {
       cancelled = true;
       stop();
     };
-  }, []);
+  }, [allHours]);
 
   const take = () => {
     stop();
+    setAllHours(true);
     if (rangeRef.current) rangeRef.current.dataset.touched = "true";
   };
   const onDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -102,32 +154,26 @@ export function HeroDayNight() {
       <div
         className="hour__stage"
         ref={stageRef}
+        style={{ "--hour": start } as CSSProperties}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onEnd}
         onPointerCancel={onEnd}
       >
         <div className="hour__photo">
-          <Image
-            src="/images/inicio/hora-dia.webp"
-            alt="Casa modular CONCREBOX con terraza y piscina entre árboles tropicales"
-            fill
-            priority
-            draggable={false}
-            sizes="100vw"
-          />
-          <div ref={sunsetRef}>
-            <Image src="/images/inicio/hora-tarde.webp" alt="" fill loading="eager" draggable={false} sizes="100vw" />
+          <Photo hour="dia" alt="Casa modular CONCREBOX con terraza y piscina entre árboles tropicales" first />
+          <div ref={sunsetRef} style={{ opacity: 0.001 }}>
+            {allHours && <Photo hour="tarde" alt="" />}
           </div>
-          <div ref={nightRef}>
-            <Image src="/images/inicio/hora-noche.webp" alt="" fill loading="eager" draggable={false} sizes="100vw" />
+          <div ref={nightRef} style={{ opacity: 0.001 }}>
+            {allHours && <Photo hour="noche" alt="" />}
           </div>
         </div>
         <div className="hour__shade" />
         <div className="hour__content">
           <div className="hour__control">
             <span className="hour__label">
-              <span>Desliza y cambia la hora</span> <output ref={hourRef}>9:00 p. m.</output>
+              <span>Desliza y cambia la hora</span> <output ref={hourRef}>{clock(start)}</output>
             </span>
             <span className="hour__track">
               <Sun size={18} aria-hidden="true" />
@@ -136,7 +182,8 @@ export function HeroDayNight() {
                 type="range"
                 min={0}
                 max={100}
-                defaultValue={100}
+                defaultValue={start * 100}
+                aria-valuetext={clock(start)}
                 aria-label="Hora del día"
                 onPointerDown={take}
                 onKeyDown={take}

@@ -12,7 +12,7 @@ export function Logo({ light = true }: { light?: boolean }) {
       </span>
       <span className="brand-word">
         CONCRE<span>BOX</span>
-      </span>
+      </span>{" "}
       <span className="brand-pty">PTY</span>
     </span>
   );
